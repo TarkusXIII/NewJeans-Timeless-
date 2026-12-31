@@ -1,22 +1,20 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#101722">
-    <meta name="description" content="Player e relógio editorial inspirado no universo NewJeans para Wallpaper Engine.">
-    <title>Time with NewJeans</title>
+    <meta name="theme-color" content="#0d1522">
+    <meta name="description" content="Player e relógio editorial inspirado no universo NewJeans com modos Card, Vinil 12 e Jewel CD para Wallpaper Engine.">
+    <title>Time with NewJeans — Dual Design</title>
 
-    <!-- Fontes de apoio do Google Fonts (Fontes/digital.ttf local tem prioridade via style.css) -->
+    <!-- Fontes de apoio do Google Fonts (Fontes/digital.ttf local tem prioridade no CSS) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DynaPuff:wght@600;700&family=Fredoka:wght@600;700&family=Great+Vibes&family=Inter:wght@400;500;600;700;800;900&family=Lobster&family=Montserrat:ital,wght@0,400;0,900;1,900&family=Pacifico&family=Playfair+Display:ital,wght@0,600;1,400;1,500;1,600;1,700&family=Share+Tech+Mono&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DynaPuff:wght@600;700&family=Fredoka:wght@600;700&family=Great+Vibes&family=Inter:wght@400;500;600;700;800;900&family=Lobster&family=Montserrat:ital,wght@0,400;0,900;1,900&family=Pacifico&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,500;1,600;1,700&family=Share+Tech+Mono&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
 
-    <!-- Folha de estilos principal -->
-    <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <!-- Camadas duplas de vídeo para crossfade suave entre clipes -->
+<body class="mode-vinyl">
     <div class="video-background" aria-hidden="true">
         <video id="wallpaper-video-a" class="wallpaper-video" autoplay muted playsinline preload="metadata"></video>
         <video id="wallpaper-video-b" class="wallpaper-video" autoplay muted playsinline preload="metadata"></video>
@@ -24,26 +22,55 @@
         <div class="video-vignette"></div>
     </div>
 
-    <!-- Overlay de introdução do clipe (7 segundos visível + fade-out suave de 950ms) -->
     <div id="clip-intro" class="clip-intro" aria-hidden="true">
-        <div class="clip-intro__head">
-            <span class="clip-intro__badge">
-                <span class="clip-intro__dot"></span>
-                <span id="intro-badge-text">2022 · CLIP · MINJI</span>
-            </span>
-            <span class="clip-intro__flyer">
-                <span class="clip-intro__trail"></span>
-                <img id="intro-hero" class="clip-intro__hero" src="Fundos/powerpuff/powerpuff-01.png" alt="" draggable="false">
-            </span>
+        <div class="clip-intro__layout">
+            <div id="intro-cover-wrap" class="intro-cover-wrap is-fallback">
+                <span class="intro-cover-vinyl" aria-hidden="true"></span>
+                <div class="intro-cover-frame">
+                    <img id="intro-cover-img" class="intro-cover-img" alt="" draggable="false">
+                    <div class="intro-cover-fallback">
+                        <img id="intro-cover-fallback-img" class="intro-cover-fallback__art" src="Fundos/powerpuff/powerpuff-01.png" alt="" draggable="false">
+                        <span id="intro-cover-fallback-code" class="intro-cover-fallback__code">2022</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="clip-intro__info">
+                <div class="clip-intro__head">
+                    <span class="clip-intro__badge">
+                        <span class="clip-intro__dot"></span>
+                        <span id="intro-badge-text">2022 · CLIP · MINJI</span>
+                    </span>
+                    <span class="clip-intro__flyer">
+                        <span class="clip-intro__trail"></span>
+                        <img id="intro-hero" class="clip-intro__hero" src="Fundos/powerpuff/powerpuff-01.png" alt="" draggable="false">
+                    </span>
+                </div>
+                <div id="intro-title-wrap" class="clip-intro__title-wrap"></div>
+                <p id="intro-subtitle" class="clip-intro__sub">1st EP · New Jeans</p>
+            </div>
         </div>
-        <div id="intro-title-wrap" class="clip-intro__title-wrap">
-            <h2 id="intro-title" class="clip-intro__title font-serif-editorial">Attention</h2>
-            <span id="intro-accent-bar" class="clip-intro__accent-bar" hidden></span>
-        </div>
-        <p id="intro-subtitle" class="clip-intro__sub">1st EP · New Jeans</p>
     </div>
 
-    <!-- Marca d'água NewJeans + coelho no canto inferior esquerdo -->
+    <!-- Coluna editorial lateral esquerda (lista de músicas removida) -->
+    <aside class="left-editorial" aria-label="Informações e relógio">
+        <span class="editorial-kicker">
+            <span class="clip-intro__dot"></span>
+            <span id="editorial-mode-label">VINIL 12" EDITION</span>
+        </span>
+        <div id="editorial-title-wrap" class="editorial-title-wrap" aria-label="Título da faixa"></div>
+        <p id="editorial-sub" class="editorial-sub">2022 · CLIP · MINJI</p>
+
+        <div class="editorial-clock-wrap">
+            <span class="minimal-time__label">LOCAL TIME</span>
+            <time id="relogio-disco" class="clock-display" aria-label="Horário local">
+                <span class="sf-tile">00</span><span class="sf-sep">:</span>
+                <span class="sf-tile">00</span><span class="sf-sep">:</span>
+                <span class="sf-tile sf-tile--sec">00</span>
+            </time>
+        </div>
+    </aside>
+
     <aside class="clip-caption" aria-hidden="true">
         <div class="nj-brand">
             <span>NEWJEANS</span>
@@ -52,60 +79,80 @@
         <span class="clip-caption__line"></span>
     </aside>
 
-    <!-- Shell principal da interface -->
     <main class="page-shell">
         <header class="topbar">
             <a class="brand" href="#" aria-label="Time with NewJeans, início">
                 <span class="brand-mark" aria-hidden="true">✳</span>
                 <span>TIME WITH <strong>NEWJEANS</strong></span>
             </a>
+
             <div class="topbar-actions">
+                <div class="design-switcher design-switcher--main" role="group" aria-label="Escolher design do painel">
+                    <button class="design-pill" type="button" data-design="card" aria-pressed="false" title="Design 1: Card Editorial">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="3" width="12" height="10" rx="2" />
+                            <path d="M5 7h6M5 10h3.5" />
+                        </svg>
+                        <span>Card</span>
+                    </button>
+                    <button class="design-pill" type="button" data-design="disco" aria-pressed="true" title="Design 2: Capa de Disco">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                            <circle cx="6.2" cy="8" r="4.5" />
+                            <circle cx="6.2" cy="8" r="1.2" />
+                            <rect x="7" y="3" width="7" height="10" rx="1.2" fill="currentColor" fill-opacity="0.2" />
+                        </svg>
+                        <span>Disco</span>
+                    </button>
+                </div>
+
+                <div id="disc-finish-switcher" class="design-switcher design-switcher--finish" role="group" aria-label="Acabamento da capa">
+                    <button class="design-pill" type="button" data-design="vinyl" aria-pressed="true" title="Vinil 12">Vinil 12"</button>
+                    <button class="design-pill" type="button" data-design="jewel" aria-pressed="false" title="Jewel CD">Jewel CD</button>
+                </div>
+
                 <span class="topbar-note">
                     <span class="live-dot" aria-hidden="true"></span>
                     <span>LIVE</span>
                 </span>
-                <button id="btn-fundo" class="clip-button" type="button" aria-label="Trocar vídeo de fundo" title="Trocar clipe">
-                    <span>CHANGE CLIP</span>
+
+                <button id="btn-fundo" class="clip-button" type="button" aria-label="Trocar mídia" title="Trocar mídia">
+                    <span id="clip-btn-label">NEXT DISC</span>
                     <strong id="clip-number">01</strong>
                 </button>
             </div>
         </header>
 
         <section class="stage-area">
+            <!-- A. MODO CARD -->
             <section id="clock-card" class="clock-card" aria-labelledby="page-title">
-                <!-- Barra de progresso do auto-recolher (5s quando ativado) -->
-                <div id="autohide-progress" class="autohide-progress" aria-hidden="true">
-                    <span id="autohide-progress-fill" class="autohide-progress__fill"></span>
+                <div id="autohide-progress-card" class="autohide-progress" aria-hidden="true">
+                    <span id="autohide-fill-card" class="autohide-progress__fill"></span>
                 </div>
 
-                <!-- Linha superior do card: identificador de era e controles de janela -->
                 <div class="card-topline">
                     <span class="eyebrow">
                         <span>DAY 001 / NEW TIME</span>
                         <span id="clip-year-badge" class="eyebrow-badge">2022</span>
                     </span>
                     <div class="card-window-controls">
-                        <button id="btn-pin" class="pin-btn" type="button" aria-pressed="true" title="Painel fixo — clique para ativar auto-recolher">
+                        <button id="btn-pin-card" class="pin-btn" type="button" aria-pressed="true" title="Painel fixo — clique para ativar auto-recolher">
                             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M9.6 2.2l4.2 4.2-1.4 1.4-2.1-.7-2.6 2.6.5 2.3-1.2 1.2-2.2-2.2-2.6 2.6" />
                                 <path d="M5.1 10.9L2.9 8.7l1.2-1.2 2.3.5 2.6-2.6-.7-2.1 1.3-1.1" />
                             </svg>
-                            <span id="pin-label">FIXO</span>
+                            <span class="pin-label">FIXO</span>
                         </button>
-                        <button id="btn-panel-toggle" class="panel-toggle" type="button" aria-label="Minimizar painel" aria-expanded="true" title="Recolher painel (P)">
+                        <button id="btn-panel-toggle-card" class="panel-toggle" type="button" aria-label="Minimizar painel" aria-expanded="true" title="Recolher painel">
                             <span class="panel-toggle__text">RECOLHER</span>
                             <span class="panel-toggle__icon" aria-hidden="true">
                                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M2.6 8h6.8" />
-                                    <path d="M6.6 4.8L9.8 8l-3.2 3.2" />
-                                    <path d="M13 3v10" />
+                                    <path d="M2.6 8h6.8" /><path d="M6.6 4.8L9.8 8l-3.2 3.2" /><path d="M13 3v10" />
                                 </svg>
                             </span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Cabeçalho editorial + Relógio Split-Flap + Calendário Ticket de Show -->
                 <div class="hero-row">
                     <div class="stage-title">
                         <p id="page-title">NEWJEANS / TIMELESS</p>
@@ -115,27 +162,25 @@
                     <aside class="minimal-time" aria-label="Horário e data local">
                         <div class="minimal-time__stack">
                             <span class="minimal-time__label">LOCAL TIME</span>
-                            <time id="relogio-local" class="clock-display" aria-label="Horário local">
-                                <span class="sf-tile">00</span>
-                                <span class="sf-sep">:</span>
-                                <span class="sf-tile">00</span>
-                                <span class="sf-sep">:</span>
+                            <time id="relogio-card" class="clock-display" aria-label="Horário local">
+                                <span class="sf-tile">00</span><span class="sf-sep">:</span>
+                                <span class="sf-tile">00</span><span class="sf-sep">:</span>
                                 <span class="sf-tile sf-tile--sec">00</span>
                             </time>
                         </div>
 
-                        <button id="btn-ticket-member" class="calendar-ticket-wrap" type="button" aria-label="Alternar integrante do dia no calendário" title="Integrante do dia — clique para alternar">
-                            <img id="ticket-mascot" class="ticket-mascot" src="Fundos/powerpuff/powerpuff-01.png" alt="" draggable="false">
+                        <button class="calendar-ticket-wrap js-ticket-btn" type="button" aria-label="Alternar integrante do dia no calendário">
+                            <img class="ticket-mascot js-ticket-mascot" src="Fundos/powerpuff/powerpuff-01.png" alt="" draggable="false">
                             <div class="calendar-ticket">
                                 <div class="ticket-stub">
-                                    <span id="calendar-month" class="ticket-stub__month">DEC</span>
-                                    <span id="calendar-year" class="ticket-stub__year">2026</span>
+                                    <span class="ticket-stub__month js-cal-month">DEC</span>
+                                    <span class="ticket-stub__year js-cal-year">2026</span>
                                 </div>
                                 <div class="ticket-body">
-                                    <strong id="calendar-day" class="ticket-body__day">30</strong>
+                                    <strong class="ticket-body__day js-cal-day">31</strong>
                                     <div class="ticket-body__meta">
-                                        <span id="calendar-weekday" class="ticket-body__weekday">WED</span>
-                                        <span id="ticket-member-tag" class="ticket-body__member">MINJI</span>
+                                        <span class="ticket-body__weekday js-cal-weekday">THU</span>
+                                        <span class="ticket-body__member js-ticket-member">MINJI</span>
                                         <span class="ticket-body__tag">ADMIT ONE</span>
                                     </div>
                                     <span class="ticket-barcode" aria-hidden="true"></span>
@@ -145,13 +190,16 @@
                     </aside>
                 </div>
 
-                <!-- Lockup da faixa em reprodução com CD girando e Powerpuff da faixa -->
                 <div class="track-lockup" aria-label="Mídia em reprodução">
-                    <button id="btn-disc-playlist" class="cd-disc" type="button" aria-label="Abrir lista de clipes" title="Clique para abrir a playlist">
-                        <span class="cd-disc__core">
-                            <img id="cd-member-img" class="cd-disc__avatar" src="Fundos/powerpuff/powerpuff-01.png" alt="" draggable="false">
-                            <span id="clip-number-large" class="cd-disc__num-badge">01</span>
+                    <button id="btn-disc-playlist" class="cd-disc" type="button" aria-label="Abrir lista de clipes" title="Abrir playlist">
+                        <span class="cd-disc__vinyl" aria-hidden="true">
+                            <span class="cd-disc__core">
+                                <img id="cd-member-img" class="cd-disc__avatar" src="Fundos/powerpuff/powerpuff-01.png" alt="" draggable="false">
+                                <span class="cd-disc__spindle"></span>
+                            </span>
                         </span>
+                        <span class="cd-disc__sheen" aria-hidden="true"></span>
+                        <span id="clip-number-large" class="cd-disc__num-badge">01</span>
                     </button>
 
                     <div class="track-meta">
@@ -161,113 +209,291 @@
                         </p>
                         <h1>
                             <span id="clip-kind" class="track-kind">CLIP</span>
-                            <span id="clip-title" class="track-title font-serif-editorial">Attention</span>
+                            <span id="clip-title" class="track-title font-modern-clean">Attention</span>
                         </h1>
                         <p id="clip-subtitle" class="track-meta__sub">1st EP · New Jeans</p>
                     </div>
                 </div>
 
-                <!-- Barra de progresso com Powerpuff voando e controles de reprodução -->
                 <div class="player-controls-wrap">
-                    <div id="progress-row" class="progress-row">
-                        <span id="time-current">00:00</span>
-                        <div id="seek-track" class="seek-track" role="slider" tabindex="0" aria-label="Progresso do clipe" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                            <div id="seek-fill" class="seek-fill">
+                    <div class="progress-row js-progress-row">
+                        <span class="js-time-current">00:00</span>
+                        <div class="seek-track js-seek-track" role="slider" tabindex="0" aria-label="Progresso do clipe" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                            <div class="seek-fill js-seek-fill">
                                 <span class="seek-thumb" aria-hidden="true">
-                                    <img id="seek-hero" class="seek-hero" src="Fundos/powerpuff/powerpuff-01.png" alt="" draggable="false">
+                                    <img class="seek-hero js-seek-hero" src="Fundos/powerpuff/powerpuff-01.png" alt="" draggable="false">
                                 </span>
                             </div>
                         </div>
-                        <span id="time-duration">--:--</span>
+                        <span class="time-end js-time-duration">--:--</span>
                     </div>
 
                     <div class="transport-row">
-                        <div class="transport-main">
-                            <button id="btn-prev" class="ctrl-btn" type="button" aria-label="Clipe anterior" title="Anterior (←)">
-                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M10.5 3.2L5.5 8l5 4.8" />
-                                </svg>
+                        <div class="transport-group">
+                            <button class="ctrl-btn js-btn-prev" type="button" aria-label="Clipe anterior" title="Anterior">
+                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.2L5.5 8l5 4.8" /></svg>
                             </button>
 
-                            <button id="btn-video-toggle" class="play-key" type="button" aria-label="Pausar vídeo" aria-pressed="true" title="Reproduzir / Pausar (Espaço)">
-                                <span id="play-key-well" class="play-key__well" aria-hidden="true">
-                                    <svg id="play-key-icon" viewBox="0 0 16 16" fill="currentColor">
-                                        <rect x="3.5" y="2.5" width="3.2" height="11" rx="1.2" />
-                                        <rect x="9.3" y="2.5" width="3.2" height="11" rx="1.2" />
-                                    </svg>
+                            <button class="play-key js-btn-play" type="button" aria-label="Pausar vídeo" aria-pressed="true" title="Reproduzir / Pausar">
+                                <span class="play-key__well" aria-hidden="true">
+                                    <svg class="js-play-icon" viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3.2" height="11" rx="1.2" /><rect x="9.3" y="2.5" width="3.2" height="11" rx="1.2" /></svg>
                                 </span>
-                                <span id="video-toggle-label" class="play-key__label">PAUSE</span>
-                                <span class="play-eq" aria-hidden="true">
-                                    <span></span><span></span><span></span>
-                                </span>
+                                <span class="play-key__label js-play-label">PAUSE</span>
+                                <span class="play-eq" aria-hidden="true"><span></span><span></span><span></span></span>
                             </button>
 
-                            <button id="btn-next" class="ctrl-btn" type="button" aria-label="Próximo clipe" title="Próximo (→)">
-                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M5.5 3.2L10.5 8l-5 4.8" />
-                                </svg>
+                            <button class="ctrl-btn js-btn-next" type="button" aria-label="Próximo clipe" title="Próximo">
+                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.2L10.5 8l-5 4.8" /></svg>
                             </button>
 
                             <button id="btn-playlist" class="ctrl-btn" type="button" aria-expanded="false" aria-controls="playlist-drawer" title="Abrir playlist">
-                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-                                    <path d="M2.5 4h11M2.5 8h11M2.5 12h7" />
-                                </svg>
+                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h7" /></svg>
                                 <span>LISTA</span>
                             </button>
                         </div>
 
-                        <div class="transport-side">
-                            <button id="btn-play-mode" class="ctrl-btn ctrl-btn--mode" type="button" aria-pressed="true" title="Modo de reprodução: Loop / Fila / Aleatório">
-                                <svg id="play-mode-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M12.5 5.5A5 5 0 1 0 13 9" />
-                                    <path d="M12.8 2.5v3h-3" />
-                                </svg>
-                                <span id="play-mode-label">LOOP</span>
+                        <div class="transport-group">
+                            <button class="ctrl-btn ctrl-btn--mode js-btn-mode" type="button" aria-pressed="true" title="Modo de reprodução: Loop / Fila / Aleatório">
+                                <svg class="js-mode-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 5.5A5 5 0 1 0 13 9" /><path d="M12.8 2.5v3h-3" /></svg>
+                                <span class="js-mode-label">LOOP</span>
                             </button>
 
                             <div class="volume-box" aria-label="Controle de volume">
-                                <button id="btn-mute" class="volume-mute-btn" type="button" aria-label="Silenciar" aria-pressed="false" title="Silenciar (M)">
-                                    <svg id="mute-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M2.5 6h2.8l3.5-3v10l-3.5-3H2.5z" />
-                                        <path d="M11.2 5.5a3.5 3.5 0 0 1 0 5" />
-                                    </svg>
+                                <button class="volume-mute-btn js-btn-mute" type="button" aria-label="Silenciar" aria-pressed="false" title="Silenciar">
+                                    <svg class="js-mute-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h2.8l3.5-3v10l-3.5-3H2.5z" /><path d="M11.2 5.5a3.5 3.5 0 0 1 0 5" /></svg>
                                 </button>
-                                <input id="volume-slider" class="volume-slider" type="range" min="0" max="100" value="70" aria-label="Volume do clipe">
+                                <input class="volume-slider js-volume-slider" type="range" min="0" max="100" value="70" aria-label="Volume do clipe">
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Visualizador híbrido de áudio + Selo NJ Timeless -->
                 <section class="audio-visualizer" aria-label="Visualizador de áudio">
                     <div class="nj-merch-seal" aria-label="NewJeans Timeless">
                         <span class="nj-merch-seal__star" aria-hidden="true">✦</span>
                         <span class="nj-merch-seal__monogram">NJ</span>
                         <span class="nj-merch-seal__name">TIMELESS</span>
                     </div>
-                    <div id="audio-bars" class="audio-visualizer__bars" aria-hidden="true"></div>
+                    <div id="audio-bars-card" class="audio-visualizer__bars" aria-hidden="true"></div>
                 </section>
 
-                <!-- Gaveta da Playlist -->
                 <aside id="playlist-drawer" class="playlist-drawer" aria-label="Lista de clipes">
                     <div class="playlist-drawer__head">
                         <h2>PLAYLIST · 09 FAIXAS</h2>
                         <button id="btn-close-playlist" class="pin-btn" type="button" aria-label="Fechar playlist">FECHAR</button>
                     </div>
-                    <div id="playlist-list" class="playlist-list"></div>
+                    <div id="playlist-list-card" class="playlist-list"></div>
                 </aside>
+            </section>
+
+            <!-- B. MODO DISCO (VINIL 12" & JEWEL CD COM CAPA 3D) -->
+            <section id="album-stage" class="album-stage" aria-label="Capa de disco NewJeans">
+                <button id="btn-vinyl-peek" class="vinyl-peek" type="button" aria-label="Virar para o Lado B" title="Clique para ver o Lado B / Playlist">
+                    <span class="vinyl-disc__tag">LADO B ↻</span>
+                    <span class="vinyl-disc-art" aria-hidden="true">
+                        <span class="vinyl-disc-label">
+                            <img id="vinyl-label-img" src="Fundos/powerpuff/powerpuff-01.png" alt="" draggable="false">
+                        </span>
+                        <span class="vinyl-disc-hole"></span>
+                        <span class="vinyl-disc-sheen"></span>
+                    </span>
+                </button>
+
+                <div class="sleeve-flipper">
+                    <article class="sleeve-face sleeve-front">
+                        <div class="obi-strip" aria-hidden="true">
+                            <span id="obi-code" class="obi-cat">NJ-22<br>01</span>
+                            <span id="obi-title" class="obi-strip__title">ATTENTION · NEWJEANS</span>
+                            <span class="obi-barcode"></span>
+                        </div>
+
+                        <div class="sleeve-main">
+                            <div id="autohide-progress-disco" class="autohide-progress" aria-hidden="true">
+                                <span id="autohide-fill-disco" class="autohide-progress__fill"></span>
+                            </div>
+
+                            <div id="cover-artwork" class="cover-artwork is-fallback">
+                                <img id="cover-artwork-img" class="cover-artwork__img" alt="" draggable="false">
+                                <img id="cover-fallback-hero" class="cover-artwork__fallback-hero" src="Fundos/powerpuff/powerpuff-01.png" alt="" draggable="false">
+                                <div class="cover-artwork__scrim" aria-hidden="true"></div>
+
+                                <div class="cover-top-bar">
+                                    <div class="disco-edition-sticker" aria-label="Adesivo da edição">
+                                        <strong id="sticker-kicker" class="disco-edition-sticker__top">FIRST PRESSING</strong>
+                                        <span id="sticker-meta" class="disco-edition-sticker__sub">2022 · CLIP · MINJI</span>
+                                    </div>
+                                    <span class="eyebrow">
+                                        <span>SIDE A</span>
+                                        <span id="cover-year-badge" class="eyebrow-badge">2022</span>
+                                    </span>
+                                    <div class="cover-window-row">
+                                        <button id="btn-pin-disco" class="pin-btn" type="button" aria-pressed="true" title="Painel fixo — clique para ativar auto-recolher">
+                                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M9.6 2.2l4.2 4.2-1.4 1.4-2.1-.7-2.6 2.6.5 2.3-1.2 1.2-2.2-2.2-2.6 2.6" />
+                                                <path d="M5.1 10.9L2.9 8.7l1.2-1.2 2.3.5 2.6-2.6-.7-2.1 1.3-1.1" />
+                                            </svg>
+                                            <span class="pin-label">FIXO</span>
+                                        </button>
+                                        <button id="btn-panel-toggle-disco" class="panel-toggle" type="button" aria-label="Minimizar painel" aria-expanded="true" title="Recolher painel">
+                                            <span class="panel-toggle__text">RECOLHER</span>
+                                            <span class="panel-toggle__icon" aria-hidden="true">
+                                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M2.6 8h6.8" /><path d="M6.6 4.8L9.8 8l-3.2 3.2" /><path d="M13 3v10" />
+                                                </svg>
+                                            </span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="cover-bottom-row">
+                                    <div class="cover-bottom-area">
+                                        <span class="cover-chip-row">
+                                            <span class="clip-intro__dot"></span>
+                                            <span id="cover-meta-line">2022 · CLIP · MINJI</span>
+                                        </span>
+                                        <div id="cover-title-wrap" class="cover-title-wrap"></div>
+                                        <p id="cover-subtitle" class="cover-subtitle">1st EP · New Jeans</p>
+                                    </div>
+
+                                    <button class="calendar-ticket-wrap js-ticket-btn" type="button" aria-label="Alternar integrante do dia no calendário">
+                                        <img class="ticket-mascot js-ticket-mascot" src="Fundos/powerpuff/powerpuff-01.png" alt="" draggable="false">
+                                        <div class="calendar-ticket">
+                                            <div class="ticket-stub">
+                                                <span class="ticket-stub__month js-cal-month">DEC</span>
+                                                <span class="ticket-stub__year js-cal-year">2026</span>
+                                            </div>
+                                            <div class="ticket-body">
+                                                <strong class="ticket-body__day js-cal-day">31</strong>
+                                                <div class="ticket-body__meta">
+                                                    <span class="ticket-body__weekday js-cal-weekday">THU</span>
+                                                    <span class="ticket-body__member js-ticket-member">MINJI</span>
+                                                    <span class="ticket-body__tag">ADMIT ONE</span>
+                                                </div>
+                                                <span class="ticket-barcode" aria-hidden="true"></span>
+                                            </div>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="sleeve-deck">
+                                <div class="progress-row js-progress-row">
+                                    <span class="js-time-current">00:00</span>
+                                    <div class="seek-track js-seek-track" role="slider" tabindex="0" aria-label="Progresso do clipe" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                                        <div class="seek-fill js-seek-fill">
+                                            <span class="seek-thumb" aria-hidden="true">
+                                                <img class="seek-hero js-seek-hero" src="Fundos/powerpuff/powerpuff-01.png" alt="" draggable="false">
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <span class="time-end js-time-duration">--:--</span>
+                                </div>
+
+                                <div class="transport-row">
+                                    <div class="transport-group">
+                                        <button class="ctrl-btn js-btn-prev" type="button" aria-label="Clipe anterior" title="Anterior">
+                                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.2L5.5 8l5 4.8" /></svg>
+                                        </button>
+
+                                        <button class="play-key js-btn-play" type="button" aria-label="Pausar vídeo" aria-pressed="true" title="Reproduzir / Pausar">
+                                            <span class="play-key__well" aria-hidden="true">
+                                                <svg class="js-play-icon" viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3.2" height="11" rx="1.2" /><rect x="9.3" y="2.5" width="3.2" height="11" rx="1.2" /></svg>
+                                            </span>
+                                            <span class="play-key__label js-play-label">PAUSE</span>
+                                        </button>
+
+                                        <button class="ctrl-btn js-btn-next" type="button" aria-label="Próximo clipe" title="Próximo">
+                                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.2L10.5 8l-5 4.8" /></svg>
+                                        </button>
+
+                                        <button id="btn-flip-side-b" class="ctrl-btn ctrl-btn--side" type="button" aria-label="Virar para o Lado B" title="Lado B / Tracklist">
+                                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h9" /><path d="M8.5 4.5L12 8l-3.5 3.5" /><path d="M13.5 3v10" /></svg>
+                                            <span>LADO B</span>
+                                        </button>
+                                    </div>
+
+                                    <div class="transport-group">
+                                        <button class="ctrl-btn ctrl-btn--mode js-btn-mode" type="button" aria-pressed="true" title="Modo de reprodução: Loop / Fila / Aleatório">
+                                            <svg class="js-mode-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 5.5A5 5 0 1 0 13 9" /><path d="M12.8 2.5v3h-3" /></svg>
+                                            <span class="js-mode-label">LOOP</span>
+                                        </button>
+
+                                        <div class="volume-box" aria-label="Controle de volume">
+                                            <button class="volume-mute-btn js-btn-mute" type="button" aria-label="Silenciar" aria-pressed="false" title="Silenciar">
+                                                <svg class="js-mute-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h2.8l3.5-3v10l-3.5-3H2.5z" /><path d="M11.2 5.5a3.5 3.5 0 0 1 0 5" /></svg>
+                                            </button>
+                                            <input class="volume-slider js-volume-slider" type="range" min="0" max="100" value="70" aria-label="Volume do clipe">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <section class="audio-visualizer" aria-label="Visualizador de áudio">
+                                    <div class="nj-merch-seal" aria-label="NewJeans Timeless">
+                                        <span class="nj-merch-seal__star" aria-hidden="true">✦</span>
+                                        <span class="nj-merch-seal__monogram">NJ</span>
+                                        <span class="nj-merch-seal__name">TIMELESS</span>
+                                    </div>
+                                    <div id="audio-bars-disco" class="audio-visualizer__bars" aria-hidden="true"></div>
+                                </section>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="sleeve-face sleeve-back">
+                        <div class="obi-strip" aria-hidden="true">
+                            <span class="obi-cat">SIDE<br>B</span>
+                            <span class="obi-strip__title">TRACKLIST & CREDITS</span>
+                            <span class="obi-barcode"></span>
+                        </div>
+
+                        <div class="sleeve-main sleeve-back-body">
+                            <div class="side-b-head">
+                                <h2>LADO B · TRACKLIST</h2>
+                                <button id="btn-flip-side-a" class="pin-btn" type="button" aria-label="Voltar para o Lado A">VOLTAR</button>
+                            </div>
+
+                            <div class="side-b-credits">
+                                <div class="credit-cell">
+                                    <span>FORMATO</span>
+                                    <strong id="credit-format">12" LP · 33⅓</strong>
+                                </div>
+                                <div class="credit-cell">
+                                    <span>CATÁLOGO</span>
+                                    <strong id="credit-catalog">ADOR-NJ01</strong>
+                                </div>
+                                <div class="credit-cell">
+                                    <span>DESTAQUE</span>
+                                    <strong id="credit-member">MINJI</strong>
+                                </div>
+                            </div>
+
+                            <div class="side-b-modes">
+                                <span class="side-b-modes__label">ACABAMENTO</span>
+                                <div class="design-switcher" role="group" aria-label="Trocar acabamento">
+                                    <button class="design-pill" type="button" data-design="vinyl" aria-pressed="true">Vinil 12"</button>
+                                    <button class="design-pill" type="button" data-design="jewel" aria-pressed="false">Jewel CD</button>
+                                </div>
+                            </div>
+
+                            <div id="playlist-list-disco" class="side-b-playlist" role="list" aria-label="Faixas do disco"></div>
+
+                            <div class="side-b-note">
+                                <span>Slow down, look around.</span>
+                                <span>You're right on time ✧</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
             </section>
         </section>
 
-        <!-- Rodapé minimalista -->
         <footer class="caption-bar" aria-label="Slow down, look around. You're right on time">
-            <span class="caption-left">SLOW DOWN, LOOK AROUND</span>
+            <span>SLOW DOWN, LOOK AROUND</span>
             <span class="caption-star" aria-hidden="true">✧</span>
-            <span class="caption-right">YOU'RE RIGHT ON TIME</span>
+            <span>YOU'RE RIGHT ON TIME</span>
         </footer>
     </main>
 
-    <!-- Dock lateral recolhido (role o mouse sobre ele para alternar clipes) -->
     <aside id="collapsed-dock" class="collapsed-dock" aria-label="Controles recolhidos" title="Role o mouse para trocar de clipe">
         <div class="dock-tooltip" aria-hidden="true">
             <strong id="dock-tip-state">PAUSE</strong>
@@ -276,23 +502,18 @@
         <div id="collapsed-bars" class="collapsed-bars" aria-hidden="true"></div>
         <button id="btn-dock-play" class="dock-play-btn" type="button" aria-label="Pausar vídeo" title="Reproduzir / Pausar">
             <svg id="dock-play-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <rect x="3.5" y="2.5" width="3.2" height="11" rx="1.2" />
-                <rect x="9.3" y="2.5" width="3.2" height="11" rx="1.2" />
+                <rect x="3.5" y="2.5" width="3.2" height="11" rx="1.2" /><rect x="9.3" y="2.5" width="3.2" height="11" rx="1.2" />
             </svg>
         </button>
-        <button id="btn-dock-expand" class="dock-expand-btn" type="button" aria-label="Expandir painel" title="Expandir painel (P)">
+        <button id="btn-dock-expand" class="dock-expand-btn" type="button" aria-label="Expandir painel" title="Expandir painel">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M13 3v10" />
-                <path d="M10.2 8H3.4" />
-                <path d="M6.4 4.8L3.2 8l3.2 3.2" />
+                <path d="M13 3v10" /><path d="M10.2 8H3.4" /><path d="M6.4 4.8L3.2 8l3.2 3.2" />
             </svg>
         </button>
     </aside>
 
-    <!-- Toast exibido apenas quando houver erro real ao carregar mídia -->
-    <div id="video-status" class="video-status" hidden role="status" aria-live="polite"></div>
+    <div id="video-status" class="video-status" hidden role="status" aria-live="polite" title="Clique para ocultar"></div>
 
-    <!-- Lógica principal do player, relógio, calendário e visualizador -->
-    <script src="script.js" defer></script>
+        <script src="script.js" defer></script>
 </body>
 </html>

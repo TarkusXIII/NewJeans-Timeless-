@@ -6,6 +6,13 @@
 	{
 		"properties" : 
 		{
+			"english" : 
+			{
+				"order" : 101,
+				"text" : "English (EN)",
+				"type" : "bool",
+				"value" : false
+			},
 			"schemecolor" : 
 			{
 				"order" : 0,

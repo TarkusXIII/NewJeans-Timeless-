@@ -43,6 +43,18 @@
 
             const WALLPAPERS = [
                 {
+                    src: "Fundos/How Sweet.webm", cover: "Fundos/capas/how-sweet.jpg", coverBg: ["#3c222a", "#17111a"],
+                    type: "clip", title: "How Sweet", titleParts: [["How ", "#f7f7ef"], ["Sweet", "#f4978e"]],
+                    subtitle: "Double Single · How Sweet", year: "2024", catalog: "ADOR-NJ02", memberIndex: 2, sticker: "DOUBLE SINGLE",
+                    accent: "#f4978e", fontStyle: "retro-script", introStyle: "how-sweet-script", logo: null
+                },
+                {
+                    src: "Fundos/Right Now(Jazz ver.).webm", cover: "Fundos/capas/right-now.jpg", coverBg: ["#19324d", "#0b1422"],
+                    type: "clip", title: "Right Now", titleParts: [["Right ", "#f7f7ef"], ["Now", "#8fd3ff"]],
+                    subtitle: "Japan Debut Single · Jazz Ver.", year: "2024", catalog: "ADOR-NJ03", memberIndex: 1,
+                    accent: "#8fd3ff", fontStyle: "condensed-deco", introStyle: "right-now-deco", logo: null
+                },
+                {
                     src: "Fundos/Attention.webm", cover: "Fundos/capas/attention.jpg", coverBg: ["#1a3520", "#0b1512"],
                     type: "clip", title: "Attention", titleParts: [["Attention", "#a8f26a"]], subtitle: "1st EP · New Jeans",
                     year: "2022", catalog: "ADOR-NJ01", memberIndex: 0, accent: "#88ec3a", fontStyle: "modern-clean",
@@ -55,18 +67,6 @@
                         ["n", "att-f-pixel", 0, 2, 0.98, "0"]
                     ],
                     logo: null
-                },
-                {
-                    src: "Fundos/How Sweet.webm", cover: "Fundos/capas/how-sweet.jpg", coverBg: ["#3c222a", "#17111a"],
-                    type: "clip", title: "How Sweet", titleParts: [["How ", "#f7f7ef"], ["Sweet", "#f4978e"]],
-                    subtitle: "Double Single · How Sweet", year: "2024", catalog: "ADOR-NJ02", memberIndex: 2, sticker: "DOUBLE SINGLE",
-                    accent: "#f4978e", fontStyle: "retro-script", introStyle: "how-sweet-script", logo: null
-                },
-                {
-                    src: "Fundos/Right Now(Jazz ver.).webm", cover: "Fundos/capas/right-now.jpg", coverBg: ["#19324d", "#0b1422"],
-                    type: "clip", title: "Right Now", titleParts: [["Right ", "#f7f7ef"], ["Now", "#8fd3ff"]],
-                    subtitle: "Japan Debut Single · Jazz Ver.", year: "2024", catalog: "ADOR-NJ03", memberIndex: 1,
-                    accent: "#8fd3ff", fontStyle: "condensed-deco", introStyle: "right-now-deco", logo: null
                 },
                 {
                     src: "Fundos/Hurt.webm", cover: "Fundos/capas/hurt.jpg", coverBg: ["#2d254a", "#12101f"],
@@ -110,18 +110,367 @@
                     logo: null
                 },
                 {
-                    image: "Fundos/newjeans.jpg", cover: "Fundos/capas/newjeans-photo.jpg", coverBg: ["#362432", "#14111d"],
-                    type: "photo", title: "NewJeans", titleParts: [["New", "#f7f7ef"], ["Jeans", "#f0afbd"]],
-                    subtitle: "Editorial Still · Photo", year: "2023", catalog: "ADOR-NJ09", memberIndex: 3,
-                    accent: "#f0afbd", fontStyle: "rounded-display", introStyle: "newjeans-oval", logo: null
+                    src: "Fundos/Bubble Gum.webm", cover: "Fundos/capas/bubble-gum.jpg", coverBg: ["#c85a87", "#241526"],
+                    type: "clip", title: "Bubble Gum", titleParts: [["Bubble ", "#f7f7ef"], ["Gum", "#f598d2"]],
+                    subtitle: "Single · Bubble Gum", year: "2024", catalog: "ADOR-NJ09", memberIndex: 1,
+                    accent: "#f598d2", fontStyle: "bubblegum", introStyle: "bubble-gum", logo: null
+                },
+                {
+                    src: "Fundos/Cool With You.webm", cover: "Fundos/capas/cool-with-you.jpg", coverBg: ["#2f3f68", "#101827"],
+                    type: "clip", title: "Cool With You", titleParts: [["Cool With ", "#f7f7ef"], ["You", "#8fd3ff"]],
+                    subtitle: "2nd EP · Get Up", year: "2023", catalog: "ADOR-NJ10", memberIndex: 3,
+                    accent: "#8fd3ff", fontStyle: "coolwithyou", introStyle: "cool-with-you", logo: null
+                },
+                {
+                    src: "Fundos/OMG.webm", cover: "Fundos/capas/omg.jpg", coverBg: ["#5c2f56", "#191226"],
+                    type: "clip", title: "OMG", titleParts: [["OMG", "#f7f7ef"]],
+                    subtitle: "Single Album · OMG", year: "2023", catalog: "ADOR-NJ11", memberIndex: 0,
+                    accent: "#f598b4", fontStyle: "omg", introStyle: "omg", logo: null
                 }
             ];
 
             const FONT_CLASSES = [
                 "font-serif-editorial", "font-geometric-sans", "font-modern-clean",
                 "font-rounded-display", "font-bubble-pop", "font-condensed-deco",
-                "font-calligraphy", "font-retro-script", "font-heavy-italic"
+                "font-calligraphy", "font-retro-script", "font-heavy-italic",
+                "font-bubblegum", "font-coolwithyou", "font-omg"
             ];
+
+            const EXACT_TITLE_VECTORS = {
+                "bubble-gum": `<svg class="bubblegum-svg-exact exact-title-vector" viewBox="43 10 566 273" aria-hidden="true">
+            <filter id="bg-soft-glow" x="-15%" y="-15%" width="130%" height="130%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feFlood flood-color="#d8f3ff" flood-opacity="0.72" result="color" />
+              <feComposite in="color" in2="blur" operator="in" result="glow" />
+              <feMerge>
+                <feMergeNode in="glow" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <g transform="rotate(-3 326 98)" filter="url(#bg-soft-glow)">
+              <path
+                fill="#ffffff"
+                fill-rule="evenodd"
+                d="M54 148
+                   C58 100, 78 44, 124 34
+                   C156 27, 182 48, 180 78
+                   C179 90, 173 98, 166 102
+                   C178 112, 183 130, 174 148
+                   L140 150
+                   C144 134, 140 116, 126 114
+                   C110 112, 98 122, 90 148 Z
+                   M106 84
+                   C110 64, 134 56, 148 68
+                   C153 73, 151 82, 142 84
+                   C128 87, 112 88, 106 84 Z"
+              />
+              <path
+                fill="#ffffff"
+                d="M190 54
+                   C190 48, 214 48, 216 54
+                   L214 114
+                   C214 128, 224 134, 232 132
+                   C242 130, 245 118, 245 108
+                   L246 54
+                   C246 48, 270 48, 270 55
+                   L268 118
+                   C267 148, 248 160, 226 158
+                   C202 156, 189 140, 190 112 Z"
+              />
+              <path
+                fill="#ffffff"
+                fill-rule="evenodd"
+                d="M278 148
+                   C280 100, 290 54, 316 38
+                   C338 25, 366 44, 362 76
+                   C360 88, 353 95, 346 98
+                   C358 106, 364 124, 354 142
+                   C344 156, 314 158, 278 148 Z
+                   M314 78 C316 62, 336 60, 338 72 C339 80, 328 84, 314 82 Z
+                   M310 124 C312 106, 336 104, 338 120 C339 130, 324 134, 310 128 Z"
+              />
+              <path
+                fill="#ffffff"
+                fill-rule="evenodd"
+                d="M370 148
+                   C370 98, 378 52, 404 38
+                   C426 26, 456 44, 452 76
+                   C450 88, 444 95, 437 98
+                   C450 106, 456 124, 446 142
+                   C436 156, 406 158, 370 148 Z
+                   M404 78 C406 62, 426 60, 428 72 C429 80, 418 84, 404 82 Z
+                   M402 124 C404 106, 428 104, 430 120 C431 130, 416 134, 402 128 Z"
+              />
+              <path
+                fill="#ffffff"
+                d="M464 40
+                   C464 34, 488 34, 490 42
+                   C488 76, 486 106, 490 122
+                   C494 128, 506 126, 514 124
+                   C520 123, 522 146, 514 148
+                   C496 154, 468 152, 462 132
+                   C458 112, 461 74, 464 40 Z"
+              />
+              <path
+                fill="#ffffff"
+                d="M526 96
+                   C524 58, 550 38, 588 40
+                   C594 40, 594 64, 586 64
+                   C566 64, 554 70, 554 80
+                   C564 80, 576 80, 582 82
+                   C587 84, 586 102, 579 103
+                   C570 104, 560 104, 552 104
+                   C553 118, 566 126, 592 124
+                   C600 124, 602 148, 592 150
+                   C554 156, 527 136, 526 96 Z"
+              />
+            </g>
+            <g transform="rotate(-3 330 220)">
+              <g filter="url(#bg-soft-glow)">
+                <path
+                  fill="#ffffff"
+                  d="M316 178
+                     C304 164, 282 162, 260 168
+                     C230 176, 218 202, 224 228
+                     C230 256, 256 268, 286 264
+                     C314 260, 330 242, 330 218
+                     C330 208, 326 202, 316 202
+                     L278 202
+                     C272 202, 272 224, 279 224
+                     L302 224
+                     C300 234, 288 240, 274 240
+                     C258 240, 248 230, 249 214
+                     C250 198, 262 188, 278 188
+                     C292 188, 300 194, 306 198
+                     C314 202, 324 188, 316 178 Z"
+                />
+                <path
+                  fill="#ffffff"
+                  d="M342 176
+                     C342 168, 368 168, 368 176
+                     L368 222
+                     C368 236, 376 242, 384 240
+                     C394 238, 398 228, 398 218
+                     L398 176
+                     C398 168, 424 168, 424 176
+                     L424 224
+                     C424 252, 406 266, 382 266
+                     C358 266, 342 250, 342 222 Z"
+                />
+                <path
+                  transform="rotate(-8 486 216)"
+                  fill="#ffffff"
+                  d="M430 256
+                     C426 226, 432 190, 444 174
+                     C454 162, 476 164, 486 184
+                     C498 162, 524 160, 536 178
+                     C548 194, 546 228, 536 256
+                     C532 264, 514 264, 514 252
+                     C516 232, 516 208, 512 198
+                     C508 190, 496 196, 496 214
+                     L496 248
+                     C496 258, 474 258, 474 248
+                     L474 212
+                     C474 194, 458 190, 456 208
+                     C454 226, 454 244, 454 254
+                     C454 264, 432 264, 430 256 Z"
+                />
+              </g>
+            </g>
+          </svg>`,
+                "cool-with-you": `<svg class="cool-svg-exact exact-title-vector" viewBox="160 47 448 279" aria-hidden="true">
+            <g transform="translate(-26, 0)" fill="#e4e2df">
+              <path
+                d="M320 74
+                   C308 50, 272 48, 236 74
+                   C200 100, 184 146, 200 180
+                   C212 204, 248 206, 276 188
+                   C294 176, 298 158, 286 150
+                   C278 144, 268 152, 274 162
+                   C278 168, 276 174, 266 180
+                   C248 190, 224 186, 224 156
+                   C224 126, 242 90, 272 72
+                   C290 62, 306 62, 314 74 Z"
+              />
+              <circle cx="318" cy="76" r="8.5" />
+              <circle cx="277" cy="154" r="6.5" />
+              <g transform="translate(292, 186) skewX(-20)">
+                <path
+                  fill-rule="evenodd"
+                  d="M17 -41 C28 -41 34 -32 34 -20 C34 -8 28 1 17 1 C6 1 0 -8 0 -20 C0 -32 6 -41 17 -41 Z
+                     M17 -35 C12 -35 10 -28 10 -20 C10 -12 12 -5 17 -5 C22 -5 24 -12 24 -20 C24 -28 22 -35 17 -35 Z"
+                />
+              </g>
+              <g transform="translate(332, 186) skewX(-20)">
+                <path
+                  fill-rule="evenodd"
+                  d="M17 -41 C28 -41 34 -32 34 -20 C34 -8 28 1 17 1 C6 1 0 -8 0 -20 C0 -32 6 -41 17 -41 Z
+                     M17 -35 C12 -35 10 -28 10 -20 C10 -12 12 -5 17 -5 C22 -5 24 -12 24 -20 C24 -28 22 -35 17 -35 Z"
+                />
+              </g>
+              <g transform="translate(372, 186) skewX(-20)">
+                <path
+                  d="M0 -66 C8 -68 15 -72 20 -76 L20 -10 C20 -4 23 -2 28 -6 L29 -3 C23 3 12 3 9 -6 L9 -62 C6 -61 3 -61 0 -63 Z"
+                />
+              </g>
+              <path
+                d="M294 210
+                   C282 194, 256 194, 244 210
+                   C236 222, 242 238, 256 238
+                   C266 238, 270 228, 264 222
+                   C260 218, 254 220, 254 226
+                   C248 222, 248 212, 256 206
+                   C266 198, 282 202, 288 214
+                   L274 260
+                   L284 260
+                   L312 222
+                   L304 260
+                   L314 260
+                   L354 202
+                   L345 202
+                   L314 246
+                   L322 206
+                   L314 206
+                   L286 244 Z"
+              />
+              <circle cx="261" cy="227" r="5.5" />
+              <g transform="translate(338, 258) skewX(-20)">
+                <path d="M0 -36 C6 -38 12 -40 16 -43 L16 -10 C16 -5 19 -3 24 -7 L25 -4 C19 2 8 2 5 -7 L5 -33 L0 -33 Z" />
+                <circle cx="11" cy="-54" r="5.5" />
+              </g>
+              <g transform="translate(358, 258) skewX(-20)">
+                <path d="M4 -56 L15 -60 L15 -10 C15 -4 19 -3 24 -7 L25 -4 C19 2 7 2 4 -7 Z" />
+                <path d="M-2 -40 L24 -40 L23 -34 L-3 -34 Z" />
+              </g>
+              <g transform="translate(382, 258) skewX(-20)">
+                <path
+                  d="M0 -66 C8 -68 14 -72 19 -76 L19 -30 C23 -38 30 -42 36 -41 C42 -40 44 -33 44 -24 L44 -10
+                     C44 -5 47 -3 51 -7 L52 -4 C46 2 35 2 33 -7 L33 -25 C33 -31 30 -34 26 -32 C21 -30 19 -22 19 -15
+                     L19 0 L8 0 L8 -62 L0 -63 Z"
+                />
+              </g>
+              <path
+                d="M424 198
+                   C434 166, 464 148, 488 158
+                   C498 162, 496 172, 488 182
+                   C474 200, 468 214, 478 218
+                   C488 222, 504 208, 520 184
+                   L534 156
+                   L546 156
+                   L498 258
+                   C480 298, 456 322, 434 318
+                   C416 314, 412 292, 424 276
+                   C432 266, 446 266, 450 274
+                   C452 280, 446 284, 440 282
+                   C434 280, 428 286, 430 296
+                   C432 308, 444 310, 458 298
+                   C470 286, 484 260, 500 226
+                   C484 238, 464 240, 454 228
+                   C446 218, 450 198, 464 180
+                   C474 168, 474 162, 464 162
+                   C450 162, 438 176, 430 200 Z"
+              />
+              <circle cx="445" cy="276" r="6.5" />
+              <g transform="translate(520, 228) skewX(-20)">
+                <path
+                  fill-rule="evenodd"
+                  d="M17 -41 C28 -41 34 -32 34 -20 C34 -8 28 1 17 1 C6 1 0 -8 0 -20 C0 -32 6 -41 17 -41 Z
+                     M17 -35 C12 -35 10 -28 10 -20 C10 -12 12 -5 17 -5 C22 -5 24 -12 24 -20 C24 -28 22 -35 17 -35 Z"
+                />
+              </g>
+              <g transform="translate(560, 228) skewX(-20)">
+                <path
+                  d="M0 -36 C6 -38 12 -40 16 -42 L16 -14 C16 -8 19 -5 24 -7 C29 -9 32 -16 32 -24 L32 -41
+                     L43 -41 L43 -10 C43 -5 46 -3 50 -7 L51 -4 C45 2 34 2 32 -6 C27 0 19 3 12 1
+                     C7 -1 5 -7 5 -14 L5 -33 L0 -33 Z"
+                />
+              </g>
+              <text
+                x="534"
+                y="272"
+                font-family="Cormorant Garamond, Georgia, serif"
+                font-style="italic"
+                font-weight="500"
+                font-size="31"
+                letter-spacing="1.2"
+              >Side B</text>
+            </g>
+          </svg>`,
+                omg: `<svg class="omg-svg-exact exact-title-vector" viewBox="19 21 522 171" aria-hidden="true">
+            <path
+              d="M114 33
+                 C149 27, 178 44, 189 72
+                 C201 102, 196 146, 172 169
+                 C150 189, 108 190, 81 186
+                 C54 182, 31 158, 25 129
+                 C18 96, 36 62, 65 44
+                 C81 35, 96 35, 114 33 Z"
+              fill="#000000"
+              stroke="#ffffff"
+              stroke-width="3.2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M107 95
+                 C117 92, 128 96, 128 106
+                 C128 117, 116 125, 104 123
+                 C94 121, 90 113, 94 104
+                 C97 98, 101 97, 107 95 Z"
+              fill="#000000"
+              stroke="#ffffff"
+              stroke-width="3.2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M214 55
+                 C218 44, 232 39, 244 46
+                 C255 52, 265 65, 277 65
+                 C291 65, 305 55, 316 44
+                 C332 28, 355 24, 369 31
+                 C381 37, 381 54, 382 70
+                 C384 93, 392 126, 388 148
+                 C384 166, 368 171, 356 164
+                 C346 158, 341 141, 336 126
+                 C331 112, 326 105, 318 110
+                 C309 116, 297 132, 282 135
+                 C267 138, 255 129, 249 117
+                 C245 110, 243 125, 242 138
+                 C240 156, 230 169, 217 167
+                 C204 165, 204 146, 205 127
+                 C206 104, 208 72, 214 55 Z"
+              fill="#000000"
+              stroke="#ffffff"
+              stroke-width="3.2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M465 26
+                 C483 22, 502 35, 509 47
+                 C514 57, 503 68, 496 74
+                 C484 72, 466 73, 456 85
+                 C446 98, 449 124, 462 139
+                 C471 148, 487 148, 493 139
+                 C497 133, 487 125, 481 116
+                 C476 109, 481 98, 493 99
+                 C511 100, 529 109, 535 126
+                 C542 146, 533 175, 509 183
+                 C484 192, 450 185, 434 163
+                 C417 140, 409 108, 417 77
+                 C424 50, 438 32, 465 26 Z"
+              fill="#000000"
+              stroke="#ffffff"
+              stroke-width="3.2"
+              stroke-linejoin="round"
+            />
+          </svg>`
+            };
+
+            function applyExactTitleVector(item, titleEl) {
+                const markup = EXACT_TITLE_VECTORS[item.introStyle];
+                if (!markup) return;
+                titleEl.innerHTML = markup;
+                titleEl.classList.add("has-exact-vector");
+            }
 
             const ICON_PAUSE_SVG = `<rect x="3.5" y="2.5" width="3.2" height="11" rx="1.2" /><rect x="9.3" y="2.5" width="3.2" height="11" rx="1.2" />`;
             const ICON_PLAY_SVG = `<path d="M4.3 2.7a1 1 0 0 1 1.5-.86l7.8 5.29a1 1 0 0 1 0 1.72l-7.8 5.29a1 1 0 0 1-1.5-.86V2.7Z" />`;
@@ -280,7 +629,8 @@
             function createStylizedTitle(item, tagName, scaleBase) {
                 const el = document.createElement(tagName || "h2");
                 const styleMod = item.introStyle ? ` styled-title--${item.introStyle}` : "";
-                const fontMod = item.introStyle ? "" : ` font-${item.fontStyle}`;
+                const customFont = ["bubblegum", "coolwithyou", "omg"].includes(item.fontStyle);
+                const fontMod = item.introStyle && !customFont ? "" : ` font-${item.fontStyle}`;
                 el.className = `styled-title${fontMod}${styleMod}`;
                 el.style.setProperty("--title-fs", `calc(${scaleBase} * var(--s))`);
 
@@ -326,6 +676,19 @@
                     });
                 } else if (item.introStyle === "newjeans-oval") {
                     el.textContent = "NewJeans";
+                } else if (item.introStyle === "bubble-gum") {
+                    el.innerHTML = `<span>Bubble</span><span>Gum</span>`;
+                } else if (item.introStyle === "cool-with-you") {
+                    el.innerHTML = `<span>Cool</span><span>With You</span><span class="cwy-sub">Side B</span>`;
+                } else if (item.introStyle === "omg") {
+                    el.setAttribute("aria-label", "OMG");
+                    el.innerHTML =
+                        `<svg viewBox="0 0 360 120" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
+                        `<path d="M58 18C32 20 14 40 16 66C18 90 36 104 62 102C88 100 108 82 108 58C108 32 88 16 58 18Z"/>` +
+                        `<path d="M56 50C49 52 46 59 50 66C55 72 66 70 67 61C68 53 62 49 56 50Z"/>` +
+                        `<path d="M126 92C122 86 121 38 124 28C128 19 141 24 152 38C160 48 166 50 176 42C186 33 196 18 208 22C216 25 215 62 214 82C213 96 202 100 194 94C186 88 188 64 184 56C178 64 166 78 158 76C149 74 146 58 142 54C139 68 144 88 138 94C134 98 129 96 126 92Z"/>` +
+                        `<path d="M296 34C288 14 256 14 240 34C226 52 228 84 246 98C268 112 302 106 310 82C314 68 308 58 292 58C280 58 274 62 276 68C278 74 288 74 286 78C278 86 258 84 254 64C252 44 268 34 286 40C292 42 296 40 296 34Z"/>` +
+                        `</svg>`;
                 } else if (Array.isArray(item.introLines) && item.introLines.length > 0) {
                     item.introLines.forEach((letters) => {
                         const line = document.createElement("span");
@@ -341,6 +704,7 @@
                 } else {
                     el.append(buildDualToneFragment(item.titleParts));
                 }
+                applyExactTitleVector(item, el);
                 return el;
             }
 
@@ -398,7 +762,7 @@
                 dom.introTitleWrap.innerHTML = "";
                 dom.introTitleWrap.append(createStylizedTitle(item, "h2", 68));
 
-                if (designMode === "card") {
+                if (designMode === "card" || isPanelCollapsed) {
                     dom.intro.classList.remove("is-visible");
                     void dom.intro.offsetWidth;
                     dom.intro.classList.add("is-visible");
@@ -503,6 +867,7 @@
             window.wallpaperPropertyListener = {
                 applyUserProperties(properties) {
                     if (!properties || typeof properties !== "object") return;
+                    if (properties.english) window.njSetLanguage(Boolean(properties.english.value));
                     const volumeKey = Object.keys(properties).find((key) => /^volume\d*$/.test(key));
                     if (volumeKey && properties[volumeKey]) {
                         const val = Number(properties[volumeKey].value);
@@ -714,6 +1079,10 @@
                 const incoming = videos[nextSlot];
                 const outgoing = videos[activeSlot];
                 outgoing.onerror = null; outgoing.onended = null;
+                outgoing.pause();
+                outgoing.currentTime = 0;
+                outgoing.removeAttribute("src");
+                outgoing.load();
                 incoming.oncanplay = null; incoming.onerror = null; incoming.onended = null;
                 incoming.loop = PLAY_MODES[playModeIndex].id === "loop";
                 incoming.volume = isMuted ? 0 : userVolume;
@@ -737,13 +1106,6 @@
                             });
                         }
                     }
-                    window.setTimeout(() => {
-                        if (token !== loadToken) return;
-                        if (!outgoing.classList.contains("is-active")) {
-                            outgoing.oncanplay = null; outgoing.onerror = null; outgoing.onended = null;
-                            outgoing.pause(); outgoing.removeAttribute("src"); outgoing.load();
-                        }
-                    }, 700);
                 };
 
                 incoming.onerror = () => {
@@ -997,3 +1359,130 @@
             if (document.readyState === "complete") init();
             else window.addEventListener("load", init);
         })();
+
+
+/* Rolagem das playlists por arrasto e botões: a roda do mouse não chega ao wallpaper na área de trabalho */
+(() => {
+    ["playlist-list-disco", "playlist-list-card"].forEach((id) => {
+        const list = document.getElementById(id);
+        if (!list) return;
+
+        const bar = document.createElement("div");
+        bar.className = "list-scroll";
+        [[-1, "▲", "Subir lista"], [1, "▼", "Descer lista"]].forEach(([dir, icon, label]) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "pin-btn list-scroll__btn";
+            btn.textContent = icon;
+            btn.setAttribute("aria-label", label);
+            btn.addEventListener("click", () => list.scrollBy({ top: dir * list.clientHeight * 0.7, behavior: "smooth" }));
+            bar.append(btn);
+        });
+        list.after(bar);
+
+        let startY = null, startTop = 0, dragged = false;
+        list.addEventListener("mousedown", (e) => {
+            if (e.button !== 0) return;
+            startY = e.clientY;
+            startTop = list.scrollTop;
+            dragged = false;
+            e.preventDefault();
+        });
+        window.addEventListener("mousemove", (e) => {
+            if (startY === null) return;
+            const delta = e.clientY - startY;
+            if (Math.abs(delta) > 6) dragged = true;
+            if (dragged) list.scrollTop = startTop - delta;
+        });
+        window.addEventListener("mouseup", () => { startY = null; });
+        // Depois de arrastar, não trocar de faixa sem querer
+        list.addEventListener("click", (e) => {
+            if (!dragged) return;
+            dragged = false;
+            e.stopPropagation();
+            e.preventDefault();
+        }, true);
+    });
+})();
+
+/* Idioma do painel: a opção "English" do Wallpaper Engine chama njSetLanguage */
+(() => {
+    const EN = {
+        "LADO B": "SIDE B", "LADO B ↻": "SIDE B ↻", "LADO B · TRACKLIST": "SIDE B · TRACKLIST", "Lado B / Tracklist": "Side B / Tracklist",
+        "FIXO": "PINNED", "RECOLHER": "HIDE", "VOLTAR": "BACK", "FECHAR": "CLOSE", "LISTA": "LIST", "FILA": "QUEUE",
+        "FORMATO": "FORMAT", "CATÁLOGO": "CATALOG", "DESTAQUE": "FEATURED", "ACABAMENTO": "FINISH",
+        "PLAYLIST · 11 FAIXAS": "PLAYLIST · 11 TRACKS",
+        "Informações e relógio": "Info and clock", "Título da faixa": "Track title", "Horário local": "Local time",
+        "Horário e data local": "Local time and date", "Time with NewJeans, início": "Time with NewJeans, home",
+        "Trocar mídia": "Change media", "Acabamento da capa": "Cover finish", "Trocar acabamento": "Change finish",
+        "Painel fixo — clique para ativar auto-recolher": "Panel pinned — click to turn on auto-hide",
+        "Auto-recolher ligado — clique para fixar": "Auto-hide on — click to pin",
+        "Minimizar painel": "Minimize panel", "Recolher painel": "Hide panel",
+        "Alternar integrante do dia no calendário": "Change the member of the day", "Mídia em reprodução": "Now playing",
+        "Abrir lista de clipes": "Open clip list", "Abrir playlist": "Open playlist", "Lista de clipes": "Clip list", "Fechar playlist": "Close playlist",
+        "Progresso do clipe": "Clip progress", "Clipe anterior": "Previous clip", "Anterior": "Previous", "Próximo clipe": "Next clip", "Próximo": "Next",
+        "Pausar vídeo": "Pause video", "Reproduzir vídeo": "Play video", "Reproduzir / Pausar": "Play / Pause",
+        "Modo de reprodução: Loop / Fila / Aleatório": "Playback mode: Loop / Queue / Shuffle",
+        "Controle de volume": "Volume control", "Silenciar": "Mute", "Volume do clipe": "Clip volume", "Visualizador de áudio": "Audio visualizer",
+        "Virar para o Lado B": "Flip to Side B", "Voltar para o Lado A": "Back to Side A", "Clique para ver o Lado B / Playlist": "Click to see Side B / Playlist",
+        "Capa de disco NewJeans": "NewJeans album cover", "Adesivo da edição": "Edition sticker", "Faixas do disco": "Album tracks",
+        "Expandir capa": "Expand cover", "Lombada OBI minimizada": "Minimized OBI spine", "Clique para ocultar": "Click to hide",
+        "Subir lista": "Scroll up",
+        "Vinil 12\"": "Vinyl 12\"", "Vinil 12": "Vinyl 12", "VINIL 12\" EDITION": "VINYL 12\" EDITION", "Descer lista": "Scroll down"
+    };
+    // Textos com partes variáveis
+    const PATTERNS = [
+        [/^Integrante do dia: (.*) — clique para alternar$/, "Member of the day: $1 — click to change"],
+        [/^PREVIEW SEM IMAGEM LOCAL · /, "PREVIEW WITHOUT LOCAL IMAGE · "],
+        [/^MODO PREVIEW/, "PREVIEW MODE"],
+        [/CARREGAMENTO ABORTADO/, "LOADING ABORTED"], [/ERRO DE REDE\/ARQUIVO/, "NETWORK/FILE ERROR"],
+        [/FALHA AO DECODIFICAR/, "DECODING FAILED"], [/FORMATO NÃO SUPORTADO OU ARQUIVO NÃO ENCONTRADO/, "UNSUPPORTED FORMAT OR FILE NOT FOUND"],
+        [/ERRO DESCONHECIDO/, "UNKNOWN ERROR"]
+    ];
+    const ATTRS = ["title", "aria-label"];
+    const originals = new Map();
+    let english = false;
+
+    const translate = (text) => {
+        const key = text.trim();
+        if (Object.hasOwn(EN, key)) return text.replace(key, EN[key]);
+        return PATTERNS.reduce((out, [from, to]) => out.replace(from, to), text);
+    };
+    const swap = (node, attr) => {
+        const current = attr ? node.getAttribute(attr) : node.nodeValue;
+        if (!current) return;
+        const next = translate(current);
+        if (next === current) return;
+        const saved = originals.get(node) || {};
+        saved[attr || "text"] = [current, next];
+        originals.set(node, saved);
+        attr ? node.setAttribute(attr, next) : (node.nodeValue = next);
+    };
+    const walk = (root) => {
+        if (root.nodeType === Node.TEXT_NODE) return swap(root);
+        if (root.nodeType !== Node.ELEMENT_NODE) return;
+        ATTRS.forEach((attr) => swap(root, attr));
+        root.childNodes.forEach(walk);
+    };
+    const observer = new MutationObserver((changes) => changes.forEach((change) => {
+        if (change.type === "childList") change.addedNodes.forEach(walk);
+        else swap(change.target, change.attributeName);
+    }));
+
+    window.njSetLanguage = (useEnglish) => {
+        if (useEnglish === english) return;
+        english = useEnglish;
+        document.documentElement.lang = english ? "en" : "pt-BR";
+        if (english) {
+            walk(document.body);
+            observer.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+            return;
+        }
+        observer.disconnect();
+        originals.forEach((saved, node) => Object.entries(saved).forEach(([attr, [from, to]]) => {
+            if (attr === "text") { if (node.nodeValue === to) node.nodeValue = from; }
+            else if (node.getAttribute(attr) === to) node.setAttribute(attr, from);
+        }));
+        originals.clear();
+    };
+})();

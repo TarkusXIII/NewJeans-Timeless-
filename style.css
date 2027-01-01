@@ -7,6 +7,33 @@
             font-display: swap;
         }
 
+        @font-face {
+            font-family: "Benomout";
+            src: url("Fontes/Benomout.otf") format("opentype"),
+                 url("Fontes/Benomout.ttf") format("truetype");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "BriocheToniStudio";
+            src: url("Fontes/Brioche.ttf") format("truetype"),
+                 url("Fontes/Brioche.otf") format("opentype");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Brioche";
+            src: url("Fontes/Brioche.ttf") format("truetype"),
+                 url("Fontes/Brioche.otf") format("opentype");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
         :root {
             /* Escala única responsiva: preserva proporção em 720p, 1080p, 1440p, 4K e Preview */
             --s: clamp(0.46px, min(calc(100vw / 1380), calc(100vh / 780)), 2.5px);
@@ -59,6 +86,11 @@
             --font-heavy: "Montserrat", "Inter", sans-serif;
             --font-pixel: "Silkscreen", monospace;
             --font-fairfax: "VT323", monospace;
+            --font-bubblegum: "Benomout", "Modak", "DynaPuff", sans-serif;
+            --font-bubblegum-sub: "Oswald", "Inter", sans-serif;
+            --font-coolwithyou: "Brioche", "Oleo Script Swash Caps", cursive;
+            --font-coolwithyou-serif: "Cormorant Garamond", Georgia, serif;
+            --font-omg: "Bagel Fat One", "DynaPuff", sans-serif;
         }
 
         *, *::before, *::after {
@@ -161,6 +193,26 @@
             color: var(--ink);
             text-shadow: 0 calc(10 * var(--s)) calc(34 * var(--s)) rgba(0, 0, 0, 0.62), 0 calc(2 * var(--s)) calc(10 * var(--s)) rgba(0, 0, 0, 0.5);
         }
+
+        .styled-title.has-exact-vector {
+            width: 100%;
+            min-height: calc(72 * var(--s));
+            display: grid;
+            place-items: center;
+            text-shadow: none;
+        }
+
+        .styled-title .exact-title-vector {
+            display: block;
+            width: min(100%, calc(520 * var(--s)));
+            height: auto;
+            overflow: visible;
+        }
+
+        /* Tamanho proporcional ao título (--title-fs), como nas outras faixas */
+        .styled-title--bubble-gum .exact-title-vector { width: calc(var(--title-fs) * 4.4); max-width: 100%; }
+        .styled-title--cool-with-you .exact-title-vector { width: calc(var(--title-fs) * 3.5); max-width: 100%; }
+        .styled-title--omg .exact-title-vector { width: calc(var(--title-fs) * 4.8); max-width: 100%; }
 
         .styled-title--attention-mixed {
             display: flex;
@@ -449,6 +501,71 @@
         .font-calligraphy     { font-family: var(--font-script); font-weight: 400; letter-spacing: 0.01em; }
         .font-retro-script    { font-family: var(--font-retro-script); font-weight: 400; letter-spacing: -0.01em; }
         .font-heavy-italic    { font-family: var(--font-heavy); font-style: italic; font-weight: 900; letter-spacing: -0.03em; }
+        .font-bubblegum {
+            font-family: var(--font-bubblegum);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+        .font-coolwithyou {
+            font-family: var(--font-coolwithyou);
+            font-weight: 400;
+            letter-spacing: 0.01em;
+        }
+        .font-omg {
+            font-family: var(--font-omg);
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .styled-title--bubble-gum {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: var(--font-bubblegum);
+            font-size: calc(var(--title-fs) * 0.92);
+            line-height: 0.9;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            text-shadow: 0 0 calc(16 * var(--s)) rgba(158, 228, 249, 0.72), 0 calc(6 * var(--s)) calc(18 * var(--s)) rgba(0, 0, 0, 0.45);
+            transform: rotate(-3deg);
+        }
+
+        .styled-title--cool-with-you {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-start;
+            font-family: var(--font-coolwithyou);
+            font-size: calc(var(--title-fs) * 0.98);
+            line-height: 0.85;
+            font-weight: 400;
+            color: #f3f1ed;
+            text-shadow: 0 calc(8 * var(--s)) calc(24 * var(--s)) rgba(0, 0, 0, 0.65);
+        }
+
+        .styled-title--cool-with-you .cwy-sub {
+            align-self: flex-end;
+            font-family: var(--font-editorial);
+            font-style: italic;
+            font-size: 0.28em;
+            letter-spacing: 0.08em;
+            opacity: 0.88;
+        }
+
+        .styled-title--omg {
+            display: inline-flex;
+            align-items: center;
+            text-shadow: none;
+            filter: drop-shadow(0 calc(6 * var(--s)) calc(18 * var(--s)) rgba(0, 0, 0, 0.6));
+        }
+
+        .styled-title--omg svg {
+            display: block;
+            width: calc(var(--title-fs) * 3.1);
+            max-width: 100%;
+            height: auto;
+        }
 
         /* Pausa sincronizada das animações */
         body.is-paused .clip-intro__hero,
@@ -476,7 +593,7 @@
             transition: opacity 950ms ease, transform 950ms cubic-bezier(0.22, 0.75, 0.25, 1);
         }
 
-        body:not(.mode-card) .clip-intro {
+        body:not(.mode-card):not(.panel-collapsed) .clip-intro {
             opacity: 0 !important;
             visibility: hidden;
         }
@@ -2396,3 +2513,9 @@
             background: linear-gradient(90deg, var(--clip-member-color) 0%, var(--pink) 55%, var(--clip-accent) 100%);
             box-shadow: none;
         }
+
+/* Botões de rolagem das playlists */
+.list-scroll { display: flex; justify-content: center; gap: calc(8 * var(--s)); flex: 0 0 auto; padding-top: calc(6 * var(--s)); }
+.list-scroll__btn { min-width: calc(56 * var(--s)); justify-content: center; cursor: pointer; }
+.list-scroll__btn:disabled { opacity: 0.3; cursor: default; }
+.side-b-playlist, .playlist-list { cursor: grab; user-select: none; min-height: 0; }

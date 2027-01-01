@@ -177,7 +177,7 @@
                 clipTitle: document.getElementById("clip-title"), clipSubtitle: document.getElementById("clip-subtitle"),
                 albumStage: document.getElementById("album-stage"), vinylPeekBtn: document.getElementById("btn-vinyl-peek"),
                 vinylLabelImg: document.getElementById("vinyl-label-img"), obiCode: document.getElementById("obi-code"),
-                obiTitle: document.getElementById("obi-title"), coverArtwork: document.getElementById("cover-artwork"),
+                coverObiTitle: document.getElementById("obi-title"), coverArtwork: document.getElementById("cover-artwork"),
                 coverArtworkImg: document.getElementById("cover-artwork-img"), coverFallbackHero: document.getElementById("cover-fallback-hero"),
                 coverYearBadge: document.getElementById("cover-year-badge"),
                 stickerKicker: document.getElementById("sticker-kicker"), stickerMeta: document.getElementById("sticker-meta"),
@@ -206,10 +206,13 @@
                 playlistCloseBtn: document.getElementById("btn-close-playlist"),
                 playlistListCard: document.getElementById("playlist-list-card"), playlistListDisco: document.getElementById("playlist-list-disco"),
                 barsCardContainer: document.getElementById("audio-bars-card"), barsDiscoContainer: document.getElementById("audio-bars-disco"),
-                collapsedBarsContainer: document.getElementById("collapsed-bars"),
+                collapsedBarsContainer: document.getElementById("obi-dock-bars"),
                 collapsedDock: document.getElementById("collapsed-dock"), dockTipState: document.getElementById("dock-tip-state"),
-                dockTipTitle: document.getElementById("dock-tip-title"), dockPlayBtn: document.getElementById("btn-dock-play"),
-                dockPlayIcon: document.getElementById("dock-play-icon"), dockExpandBtn: document.getElementById("btn-dock-expand")
+                dockTipTitle: document.getElementById("dock-tip-title"), dockTipSub: document.getElementById("dock-tip-sub"),
+                obiCatalog: document.getElementById("obi-dock-catalog"), dockObiTitle: document.getElementById("obi-dock-title"),
+                obiEdition: document.getElementById("obi-dock-edition"), obiBarcode: document.getElementById("obi-dock-barcode"),
+                dockPlayBtn: document.getElementById("btn-dock-play"), dockPlayIcon: document.getElementById("dock-play-icon"),
+                dockExpandBtn: document.getElementById("btn-dock-expand")
             };
 
             function loadPrefs() {
@@ -241,7 +244,7 @@
             let loadToken = 0;
             let everLoadedRealVideo = false;
 
-            let designMode = ["card", "vinyl", "jewel"].includes(prefs.designMode) ? prefs.designMode : "vinyl";
+            let designMode = ["vinyl", "jewel"].includes(prefs.designMode) ? prefs.designMode : "vinyl";
             let currentIndex = Number.isInteger(prefs.wallpaperIndex) && prefs.wallpaperIndex >= 0 && prefs.wallpaperIndex < WALLPAPERS.length ? prefs.wallpaperIndex : 0;
             let ticketMemberIndex = Number.isInteger(prefs.ticketMemberIndex) && prefs.ticketMemberIndex >= 0 && prefs.ticketMemberIndex < POWERPUFF_MEMBERS.length ? prefs.ticketMemberIndex : (new Date().getDate() - 1) % POWERPUFF_MEMBERS.length;
             const savedModeIndex = PLAY_MODES.findIndex((m) => m.id === prefs.playMode);
@@ -404,8 +407,8 @@
             }
 
             function setDesignMode(mode) {
-                if (mode === "disco") mode = designMode === "jewel" ? "jewel" : "vinyl";
-                if (!["card", "vinyl", "jewel"].includes(mode)) return;
+                if (mode === "card" || mode === "disco") mode = designMode === "jewel" ? "jewel" : "vinyl";
+                if (!["vinyl", "jewel"].includes(mode)) return;
                 designMode = mode;
                 dom.body.classList.remove("mode-card", "mode-vinyl", "mode-jewel");
                 dom.body.classList.add(`mode-${designMode}`);
@@ -486,7 +489,10 @@
                 const effective = isMuted ? 0 : userVolume;
                 videos.forEach((v) => { v.volume = effective; v.muted = effective === 0; });
                 const pct = String(Math.round(effective * 100));
-                dom.volumeSliders.forEach((slider) => { slider.value = pct; });
+                dom.volumeSliders.forEach((slider) => {
+                    slider.value = pct;
+                    slider.style.setProperty("--vol-fill", `${pct}%`);
+                });
                 const iconSvg = effective === 0
                     ? `<path d="M2.5 6h2.8l3.5-3v10l-3.5-3H2.5z" /><path d="M11 6l3.5 4M14.5 6L11 10" />`
                     : `<path d="M2.5 6h2.8l3.5-3v10l-3.5-3H2.5z" /><path d="M11.2 5.5a3.5 3.5 0 0 1 0 5" />`;
@@ -555,12 +561,17 @@
                 dom.progressRows.forEach((el) => el.classList.toggle("is-hidden-still", isPhoto));
                 dom.dockTipState.textContent = isPhoto ? "PHOTO" : (paused ? "PLAY" : "PAUSE");
                 dom.dockTipTitle.textContent = item.title;
+                dom.dockTipSub.textContent = `NewJeans · ${item.year}`;
             }
 
             function updatePlayModeUI() {
                 const mode = PLAY_MODES[playModeIndex];
                 dom.modeIcons.forEach((icon) => { icon.innerHTML = mode.svg; });
                 dom.modeLabels.forEach((el) => { el.textContent = mode.label; });
+                dom.modeButtons.forEach((btn) => {
+                    btn.setAttribute("aria-pressed", String(mode.id === "loop"));
+                    btn.classList.toggle("is-active", mode.id === "loop");
+                });
                 videos.forEach((v) => { v.loop = mode.id === "loop"; });
                 savePref("playMode", mode.id);
             }
@@ -638,6 +649,9 @@
 
                 dom.clipNumberTop.textContent = num;
                 dom.clipNumberLarge.textContent = num;
+                dom.obiCatalog.innerHTML = `NJ-${item.year.slice(2)}<br>${num}`;
+                dom.dockObiTitle.textContent = item.title;
+                dom.obiEdition.textContent = designMode === "jewel" ? "STEREO CD" : "STEREO";
                 dom.clipYearBadge.textContent = item.year;
                 dom.clipKind.textContent = typeLabel;
                 dom.nowPlayingLabel.textContent = item.type === "photo" ? "VIEWING STILL" : "NOW PLAYING";
@@ -650,7 +664,7 @@
                 dom.clipTitle.append(buildDualToneFragment(item.titleParts));
 
                 dom.obiCode.innerHTML = `NJ-${item.year.slice(2)}<br>${num}`;
-                dom.obiTitle.textContent = `${item.title.toUpperCase()} · NEWJEANS`;
+                dom.coverObiTitle.textContent = `${item.title.toUpperCase()} · NEWJEANS`;
                 dom.coverYearBadge.textContent = item.year;
                 dom.stickerKicker.textContent = item.sticker || "FIRST PRESSING";
                 dom.stickerMeta.textContent = `${item.year} · ${typeLabel} · ${member.name.toUpperCase()}`;
@@ -804,7 +818,6 @@
                 el.addEventListener("mouseleave", () => { isHoveringStage = false; autoHideRemaining = AUTOHIDE_MS; });
             });
 
-            let lastWheel = 0;
             const scrollDiscoPlaylist = (e) => {
                 if (!isFlipped) return;
                 const list = dom.playlistListDisco;
@@ -819,21 +832,21 @@
             dom.playlistListDisco.addEventListener("wheel", scrollDiscoPlaylist, { passive: false });
             dom.albumStage.addEventListener("wheel", scrollDiscoPlaylist, { passive: false });
 
-            dom.collapsedDock.addEventListener("wheel", (e) => {
-                e.preventDefault();
-                const now = performance.now();
-                if (now - lastWheel < 260) return;
-                lastWheel = now;
-                selectWallpaper(getNextIndex(e.deltaY > 0 ? 1 : -1));
-            }, { passive: false });
-
             const BAR_COUNT = 32;
             const createBars = (container, className, count) => Array.from({ length: count }, () => {
                 const el = document.createElement("span"); el.className = className; container.append(el); return el;
             });
             const barsCard = createBars(dom.barsCardContainer, "audio-visualizer__bar", BAR_COUNT);
             const barsDisco = createBars(dom.barsDiscoContainer, "audio-visualizer__bar", BAR_COUNT);
-            const barsDock = createBars(dom.collapsedBarsContainer, "collapsed-bar", 8);
+            const barsDock = Array.from({ length: 8 }, () => {
+                const track = document.createElement("span");
+                track.className = "obi-bar-track";
+                const fill = document.createElement("span");
+                fill.className = "obi-bar-fill";
+                track.append(fill);
+                dom.collapsedBarsContainer.append(track);
+                return fill;
+            });
 
             const displayedLevels = new Array(BAR_COUNT).fill(0);
             const spectrumShare = new Array(BAR_COUNT).fill(0.5);
@@ -875,6 +888,7 @@
             }
 
             let lastFrame = performance.now();
+            let lastAutohideScale = "";
             function tick(now) {
                 const dt = Math.min((now - lastFrame) / 1000, 0.1);
                 lastFrame = now;
@@ -890,8 +904,11 @@
                     const scale = `scaleX(${(autoHideRemaining / AUTOHIDE_MS).toFixed(3)})`;
                     dom.autohideProgressCard.classList.add("is-running");
                     dom.autohideProgressDisco.classList.add("is-running");
-                    dom.autohideFillCard.style.transform = scale;
-                    dom.autohideFillDisco.style.transform = scale;
+                    if (scale !== lastAutohideScale) {
+                        lastAutohideScale = scale;
+                        dom.autohideFillCard.style.transform = scale;
+                        dom.autohideFillDisco.style.transform = scale;
+                    }
                     if (autoHideRemaining <= 0) setPanelCollapsed(true);
                 } else {
                     dom.autohideProgressCard.classList.remove("is-running");
@@ -923,7 +940,7 @@
                             lastBarScale[i] = scale;
                             const tf = `scaleY(${scale.toFixed(3)})`;
                             if (activeBars) activeBars[i].style.transform = tf;
-                            if (isPanelCollapsed && i % 4 === 0) barsDock[i / 4].style.transform = tf;
+                            if (isPanelCollapsed && i % 4 === 0) barsDock[i / 4].style.width = `${Math.max(12, scale * 100)}%`;
                         }
                     }
                 }
@@ -949,6 +966,7 @@
             }));
             dom.volumeSliders.forEach((slider) => slider.addEventListener("input", () => {
                 userVolume = Number(slider.value) / 100; isMuted = userVolume === 0;
+                slider.style.setProperty("--vol-fill", `${Math.round(userVolume * 100)}%`);
                 savePref("volume", userVolume); savePref("muted", isMuted); applyVolume();
             }));
             [dom.pinBtnCard, dom.pinBtnDisco].forEach((btn) => btn.addEventListener("click", () => {

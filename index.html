@@ -87,24 +87,6 @@
             </a>
 
             <div class="topbar-actions">
-                <div class="design-switcher design-switcher--main" role="group" aria-label="Escolher design do painel">
-                    <button class="design-pill" type="button" data-design="card" aria-pressed="false" title="Design 1: Card Editorial">
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="2" y="3" width="12" height="10" rx="2" />
-                            <path d="M5 7h6M5 10h3.5" />
-                        </svg>
-                        <span>Card</span>
-                    </button>
-                    <button class="design-pill" type="button" data-design="disco" aria-pressed="true" title="Design 2: Capa de Disco">
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                            <circle cx="6.2" cy="8" r="4.5" />
-                            <circle cx="6.2" cy="8" r="1.2" />
-                            <rect x="7" y="3" width="7" height="10" rx="1.2" fill="currentColor" fill-opacity="0.2" />
-                        </svg>
-                        <span>Disco</span>
-                    </button>
-                </div>
-
                 <div id="disc-finish-switcher" class="design-switcher design-switcher--finish" role="group" aria-label="Acabamento da capa">
                     <button class="design-pill" type="button" data-design="vinyl" aria-pressed="true" title="Vinil 12">Vinil 12"</button>
                     <button class="design-pill" type="button" data-design="jewel" aria-pressed="false" title="Jewel CD">Jewel CD</button>
@@ -229,9 +211,9 @@
                     </div>
 
                     <div class="transport-row">
-                        <div class="transport-group">
+                        <div class="transport-group cassette-keybank">
                             <button class="ctrl-btn js-btn-prev" type="button" aria-label="Clipe anterior" title="Anterior">
-                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.2L5.5 8l5 4.8" /></svg>
+                                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2.5" y="3" width="2" height="10" rx="0.5" /><path d="M12.5 3.3L6 8l6.5 4.7V3.3Z" /></svg>
                             </button>
 
                             <button class="play-key js-btn-play" type="button" aria-label="Pausar vídeo" aria-pressed="true" title="Reproduzir / Pausar">
@@ -239,11 +221,12 @@
                                     <svg class="js-play-icon" viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3.2" height="11" rx="1.2" /><rect x="9.3" y="2.5" width="3.2" height="11" rx="1.2" /></svg>
                                 </span>
                                 <span class="play-key__label js-play-label">PAUSE</span>
+                                <span class="play-key__led" aria-hidden="true"></span>
                                 <span class="play-eq" aria-hidden="true"><span></span><span></span><span></span></span>
                             </button>
 
                             <button class="ctrl-btn js-btn-next" type="button" aria-label="Próximo clipe" title="Próximo">
-                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.2L10.5 8l-5 4.8" /></svg>
+                                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="11.5" y="3" width="2" height="10" rx="0.5" /><path d="M3.5 3.3L10 8l-6.5 4.7V3.3Z" /></svg>
                             </button>
 
                             <button id="btn-playlist" class="ctrl-btn" type="button" aria-expanded="false" aria-controls="playlist-drawer" title="Abrir playlist">
@@ -252,7 +235,7 @@
                             </button>
                         </div>
 
-                        <div class="transport-group">
+                        <div class="transport-group cassette-keybank">
                             <button class="ctrl-btn ctrl-btn--mode js-btn-mode" type="button" aria-pressed="true" title="Modo de reprodução: Loop / Fila / Aleatório">
                                 <svg class="js-mode-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 5.5A5 5 0 1 0 13 9" /><path d="M12.8 2.5v3h-3" /></svg>
                                 <span class="js-mode-label">LOOP</span>
@@ -262,7 +245,9 @@
                                 <button class="volume-mute-btn js-btn-mute" type="button" aria-label="Silenciar" aria-pressed="false" title="Silenciar">
                                     <svg class="js-mute-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h2.8l3.5-3v10l-3.5-3H2.5z" /><path d="M11.2 5.5a3.5 3.5 0 0 1 0 5" /></svg>
                                 </button>
+                                <div class="fader-track-wrap">
                                 <input class="volume-slider js-volume-slider" type="range" min="0" max="100" value="70" aria-label="Volume do clipe">
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -390,9 +375,9 @@
                                 </div>
 
                                 <div class="transport-row">
-                                    <div class="transport-group">
+                                    <div class="transport-group cassette-keybank">
                                         <button class="ctrl-btn js-btn-prev" type="button" aria-label="Clipe anterior" title="Anterior">
-                                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.2L5.5 8l5 4.8" /></svg>
+                                            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2.5" y="3" width="2" height="10" rx="0.5" /><path d="M12.5 3.3L6 8l6.5 4.7V3.3Z" /></svg>
                                         </button>
 
                                         <button class="play-key js-btn-play" type="button" aria-label="Pausar vídeo" aria-pressed="true" title="Reproduzir / Pausar">
@@ -400,14 +385,15 @@
                                                 <svg class="js-play-icon" viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3.2" height="11" rx="1.2" /><rect x="9.3" y="2.5" width="3.2" height="11" rx="1.2" /></svg>
                                             </span>
                                             <span class="play-key__label js-play-label">PAUSE</span>
+                                            <span class="play-key__led" aria-hidden="true"></span>
                                         </button>
 
                                         <button class="ctrl-btn js-btn-next" type="button" aria-label="Próximo clipe" title="Próximo">
-                                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.2L10.5 8l-5 4.8" /></svg>
+                                            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="11.5" y="3" width="2" height="10" rx="0.5" /><path d="M3.5 3.3L10 8l-6.5 4.7V3.3Z" /></svg>
                                         </button>
 
                                         <button id="btn-flip-side-b" class="ctrl-btn ctrl-btn--side" type="button" aria-label="Virar para o Lado B" title="Lado B / Tracklist">
-                                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h9" /><path d="M8.5 4.5L12 8l-3.5 3.5" /><path d="M13.5 3v10" /></svg>
+                                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h7" /></svg>
                                             <span>LADO B</span>
                                         </button>
                                     </div>
@@ -422,7 +408,9 @@
                                             <button class="volume-mute-btn js-btn-mute" type="button" aria-label="Silenciar" aria-pressed="false" title="Silenciar">
                                                 <svg class="js-mute-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h2.8l3.5-3v10l-3.5-3H2.5z" /><path d="M11.2 5.5a3.5 3.5 0 0 1 0 5" /></svg>
                                             </button>
+                                            <div class="fader-track-wrap">
                                             <input class="volume-slider js-volume-slider" type="range" min="0" max="100" value="70" aria-label="Volume do clipe">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -494,22 +482,35 @@
         </footer>
     </main>
 
-    <aside id="collapsed-dock" class="collapsed-dock" aria-label="Controles recolhidos" title="Role o mouse para trocar de clipe">
-        <div class="dock-tooltip" aria-hidden="true">
-            <strong id="dock-tip-state">PAUSE</strong>
-            <span id="dock-tip-title">Attention</span>
+    <aside id="collapsed-dock" class="obi-dock-wrap" aria-label="Lombada OBI minimizada">
+        <div class="obi-tooltip" aria-hidden="true">
+            <div id="dock-tip-state" class="obi-tooltip__eyebrow">PAUSE</div>
+            <div id="dock-tip-title" class="obi-tooltip__title">Attention</div>
+            <div id="dock-tip-sub" class="obi-tooltip__sub">NewJeans · 2022</div>
         </div>
-        <div id="collapsed-bars" class="collapsed-bars" aria-hidden="true"></div>
-        <button id="btn-dock-play" class="dock-play-btn" type="button" aria-label="Pausar vídeo" title="Reproduzir / Pausar">
-            <svg id="dock-play-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <rect x="3.5" y="2.5" width="3.2" height="11" rx="1.2" /><rect x="9.3" y="2.5" width="3.2" height="11" rx="1.2" />
-            </svg>
-        </button>
-        <button id="btn-dock-expand" class="dock-expand-btn" type="button" aria-label="Expandir painel" title="Expandir painel">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M13 3v10" /><path d="M10.2 8H3.4" /><path d="M6.4 4.8L3.2 8l3.2 3.2" />
-            </svg>
-        </button>
+        <div class="obi-spine">
+            <div class="obi-top">
+                <button id="btn-dock-expand" class="obi-expand-btn" type="button" aria-label="Expandir capa" title="Expandir capa">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M17 7L7 17" /><path d="M15 17H7V9" />
+                    </svg>
+                </button>
+                <div id="obi-dock-catalog" class="obi-catalog">NJ-22<br>01</div>
+            </div>
+            <div id="obi-dock-title" class="obi-vertical-label">Attention</div>
+            <div class="obi-middle">
+                <button id="btn-dock-play" class="obi-play-btn" type="button" aria-label="Pausar vídeo" title="Reproduzir / Pausar">
+                    <svg id="dock-play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <rect x="5" y="4" width="4" height="16" rx="1.2" /><rect x="15" y="4" width="4" height="16" rx="1.2" />
+                    </svg>
+                </button>
+                <div id="obi-dock-bars" class="obi-visualizer" aria-hidden="true"></div>
+            </div>
+            <div class="obi-bottom">
+                <div id="obi-dock-barcode" class="obi-barcode" aria-hidden="true"></div>
+                <span id="obi-dock-edition" class="obi-edition">STEREO</span>
+            </div>
+        </div>
     </aside>
 
     <div id="video-status" class="video-status" hidden role="status" aria-live="polite" title="Clique para ocultar"></div>

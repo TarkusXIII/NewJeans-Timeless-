@@ -8,10 +8,19 @@
 		{
 			"english" : 
 			{
+				"index" : 1,
 				"order" : 101,
 				"text" : "English (EN)",
 				"type" : "bool",
 				"value" : false
+			},
+			"notas" : 
+			{
+				"index" : 2,
+				"order" : 102,
+				"text" : "Notas do encarte / Liner notes",
+				"type" : "bool",
+				"value" : true
 			},
 			"schemecolor" : 
 			{
@@ -34,13 +43,15 @@
 		},
 		"supportsaudioprocessing" : true
 	},
-	"preview" : "preview.gif",
+	"preview" : "preview.jpg",
 	"ratingsex" : "none",
 	"ratingviolence" : "none",
-	"tags" : [ "Unspecified" ],
+	"snapshotformat" : -1,
+	"snapshotoverlay" : "",
+	"tags" : [ "Music" ],
 	"title" : "NewJeans Timeless",
-	"type" : "Web",
-	"version" : 2,
+	"type" : "web",
+	"version" : 3,
 	"visibility" : "public",
 	"workshopid" : "3831936616",
 	"workshopurl" : "steam://url/CommunityFilePage/3831936616"

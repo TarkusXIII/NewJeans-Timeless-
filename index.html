@@ -51,13 +51,15 @@
     </div>
 
     <!-- Coluna editorial lateral esquerda (lista de músicas removida) -->
-    <aside class="left-editorial" aria-label="Informações e relógio">
+    <aside class="left-editorial" aria-label="Notas do encarte">
         <span class="editorial-kicker">
             <span class="clip-intro__dot"></span>
             <span id="editorial-mode-label">VINIL 12" EDITION</span>
         </span>
         <div id="editorial-title-wrap" class="editorial-title-wrap" aria-label="Título da faixa"></div>
         <p id="editorial-sub" class="editorial-sub">2022 · CLIP · MINJI</p>
+
+        <div id="encarte" class="encarte" hidden></div>
 
         <div class="editorial-clock-wrap">
             <span class="minimal-time__label">LOCAL TIME</span>
@@ -513,6 +515,7 @@
 
     <div id="video-status" class="video-status" hidden role="status" aria-live="polite" title="Clique para ocultar"></div>
 
+            <script src="notas.js" defer></script>
             <script src="script.js" defer></script>
 </body>
 </html>

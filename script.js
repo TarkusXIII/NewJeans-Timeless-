@@ -43,19 +43,19 @@
 
             const WALLPAPERS = [
                 {
-                    src: "Fundos/How Sweet.webm", cover: "Fundos/capas/how-sweet.jpg", coverBg: ["#3c222a", "#17111a"],
+                    src: "Fundos/How Sweet.webm", cover: "Fundos/Capas/how-sweet.jpg", coverBg: ["#3c222a", "#17111a"],
                     type: "clip", title: "How Sweet", titleParts: [["How ", "#f7f7ef"], ["Sweet", "#f4978e"]],
                     subtitle: "Double Single · How Sweet", year: "2024", catalog: "ADOR-NJ02", memberIndex: 2, sticker: "DOUBLE SINGLE",
                     accent: "#f4978e", fontStyle: "retro-script", introStyle: "how-sweet-script", logo: null
                 },
                 {
-                    src: "Fundos/Right Now(Jazz ver.).webm", cover: "Fundos/capas/right-now.jpg", coverBg: ["#19324d", "#0b1422"],
+                    src: "Fundos/Right Now(Jazz ver.).webm", cover: "Fundos/Capas/right-now.jpg", coverBg: ["#19324d", "#0b1422"],
                     type: "clip", title: "Right Now", titleParts: [["Right ", "#f7f7ef"], ["Now", "#8fd3ff"]],
                     subtitle: "Japan Debut Single · Jazz Ver.", year: "2024", catalog: "ADOR-NJ03", memberIndex: 1,
                     accent: "#8fd3ff", fontStyle: "condensed-deco", introStyle: "right-now-deco", logo: null
                 },
                 {
-                    src: "Fundos/Attention.webm", cover: "Fundos/capas/attention.jpg", coverBg: ["#1a3520", "#0b1512"],
+                    src: "Fundos/Attention.webm", cover: "Fundos/Capas/attention.jpg", coverBg: ["#1a3520", "#0b1512"],
                     type: "clip", title: "Attention", titleParts: [["Attention", "#a8f26a"]], subtitle: "1st EP · New Jeans",
                     year: "2022", catalog: "ADOR-NJ01", memberIndex: 0, accent: "#88ec3a", fontStyle: "modern-clean",
                     introStyle: "attention-mixed",
@@ -69,25 +69,25 @@
                     logo: null
                 },
                 {
-                    src: "Fundos/Hurt.webm", cover: "Fundos/capas/hurt.jpg", coverBg: ["#2d254a", "#12101f"],
+                    src: "Fundos/Hurt.webm", cover: "Fundos/Capas/hurt.jpg", coverBg: ["#2d254a", "#12101f"],
                     type: "clip", title: "Hurt", titleParts: [["Hurt", "#f7f7ef"]], subtitle: "1st EP · New Jeans",
                     year: "2022", catalog: "ADOR-NJ04", memberIndex: 4, accent: "#c4b5fd", fontStyle: "heavy-italic",
                     introStyle: "hurt-citypop", logo: null
                 },
                 {
-                    src: "Fundos/Ditto.webm", cover: "Fundos/capas/ditto.jpg", coverBg: ["#312232", "#13131f"],
+                    src: "Fundos/Ditto.webm", cover: "Fundos/Capas/ditto.jpg", coverBg: ["#312232", "#13131f"],
                     type: "clip", title: "Ditto", titleParts: [["Dit", "#f7f7ef"], ["to", "#e091a6"]],
                     subtitle: "Single Album · OMG", year: "2022", catalog: "ADOR-NJ05", memberIndex: 0,
                     accent: "#e091a6", fontStyle: "calligraphy", introStyle: "ditto-script", logo: null
                 },
                 {
-                    src: "Fundos/Get Up.webm", cover: "Fundos/capas/get-up.jpg", coverBg: ["#3c2142", "#141022"],
+                    src: "Fundos/Get Up.webm", cover: "Fundos/Capas/get-up.jpg", coverBg: ["#3c2142", "#141022"],
                     type: "clip", title: "Get Up", titleParts: [["Get ", "#f7f7ef"], ["Up", "#f598d2"]],
                     subtitle: "2nd EP · Interlude", year: "2023", catalog: "ADOR-NJ06", memberIndex: 3,
                     accent: "#f598d2", fontStyle: "condensed-deco", introStyle: "get-up-layered", logo: null
                 },
                 {
-                    src: "Fundos/NewJeans.webm", cover: "Fundos/capas/newjeans-clip.jpg", coverBg: ["#3c2139", "#161121"],
+                    src: "Fundos/NewJeans.webm", cover: "Fundos/Capas/newjeans-clip.jpg", coverBg: ["#3c2139", "#161121"],
                     type: "clip", title: "NewJeans", titleParts: [["New", "#f7f7ef"], ["Jeans", "#f78cc0"]],
                     subtitle: "2nd EP · Get Up", year: "2023", catalog: "ADOR-NJ07", memberIndex: 1,
                     accent: "#f78cc0", fontStyle: "bubble-pop", introStyle: "newjeans-pop",
@@ -99,7 +99,7 @@
                     logo: null
                 },
                 {
-                    src: "Fundos/Supernatural.webm", cover: "Fundos/capas/supernatural.jpg", coverBg: ["#292849", "#111624"],
+                    src: "Fundos/Supernatural.webm", cover: "Fundos/Capas/supernatural.jpg", coverBg: ["#292849", "#111624"],
                     type: "clip", title: "Supernatural", titleParts: [["Super", "#f7f7ef"], ["natural", "#f598b4"]],
                     subtitle: "Japan Debut Single · Supernatural", year: "2024", catalog: "ADOR-NJ08", memberIndex: 2,
                     accent: "#f598b4", fontStyle: "rounded-display", introStyle: "supernatural",
@@ -110,19 +110,19 @@
                     logo: null
                 },
                 {
-                    src: "Fundos/Bubble Gum.webm", cover: "Fundos/capas/bubble-gum.jpg", coverBg: ["#c85a87", "#241526"],
+                    src: "Fundos/Bubble Gum.webm", cover: "Fundos/Capas/bubble-gum.jpg", coverBg: ["#c85a87", "#241526"],
                     type: "clip", title: "Bubble Gum", titleParts: [["Bubble ", "#f7f7ef"], ["Gum", "#f598d2"]],
                     subtitle: "Single · Bubble Gum", year: "2024", catalog: "ADOR-NJ09", memberIndex: 1,
                     accent: "#f598d2", fontStyle: "bubblegum", introStyle: "bubble-gum", logo: null
                 },
                 {
-                    src: "Fundos/Cool With You.webm", cover: "Fundos/capas/cool-with-you.jpg", coverBg: ["#2f3f68", "#101827"],
+                    src: "Fundos/Cool With You.webm", cover: "Fundos/Capas/Cool-with-you.jpg", coverBg: ["#2f3f68", "#101827"],
                     type: "clip", title: "Cool With You", titleParts: [["Cool With ", "#f7f7ef"], ["You", "#8fd3ff"]],
                     subtitle: "2nd EP · Get Up", year: "2023", catalog: "ADOR-NJ10", memberIndex: 3,
                     accent: "#8fd3ff", fontStyle: "coolwithyou", introStyle: "cool-with-you", logo: null
                 },
                 {
-                    src: "Fundos/OMG.webm", cover: "Fundos/capas/omg.jpg", coverBg: ["#5c2f56", "#191226"],
+                    src: "Fundos/OMG.webm", cover: "Fundos/Capas/omg.jpg", coverBg: ["#5c2f56", "#191226"],
                     type: "clip", title: "OMG", titleParts: [["OMG", "#f7f7ef"]],
                     subtitle: "Single Album · OMG", year: "2023", catalog: "ADOR-NJ11", memberIndex: 0,
                     accent: "#f598b4", fontStyle: "omg", introStyle: "omg", logo: null
@@ -868,6 +868,7 @@
                 applyUserProperties(properties) {
                     if (!properties || typeof properties !== "object") return;
                     if (properties.english) window.njSetLanguage(Boolean(properties.english.value));
+                    if (properties.notas) document.body.classList.toggle("notas-off", !properties.notas.value);
                     const volumeKey = Object.keys(properties).find((key) => /^volume\d*$/.test(key));
                     if (volumeKey && properties[volumeKey]) {
                         const val = Number(properties[volumeKey].value);
@@ -1037,6 +1038,7 @@
                 dom.editorialTitleWrap.innerHTML = "";
                 dom.editorialTitleWrap.append(createStylizedTitle(item, "h2", 48));
                 dom.coverSubtitle.textContent = item.subtitle;
+                window.Encarte?.mostrar(item.type === "clip" ? item.title : "");
                 dom.creditCatalog.textContent = item.catalog || `ADOR-NJ${num}`;
                 dom.creditMember.textContent = member.name.toUpperCase();
 

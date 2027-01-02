@@ -789,13 +789,75 @@
             color: var(--pink);
         }
 
+        /* Opção "notas" do Wallpaper Engine: ligada mostra o encarte, desligada mostra o relógio */
         .editorial-clock-wrap {
-            display: flex;
+            display: none;
             flex-direction: column;
             align-items: flex-start;
             gap: calc(6 * var(--s));
             margin-top: calc(6 * var(--s));
         }
+        body.notas-off .editorial-clock-wrap { display: flex; }
+        body.notas-off .encarte { display: none; }
+
+        /* Notas do encarte: ajuste o tamanho mudando --encarte */
+        .encarte {
+            --encarte: var(--s);
+            display: grid;
+            width: calc(365 * var(--encarte));
+            max-width: 100%;
+            margin-top: calc(4 * var(--s));
+            padding-top: calc(11 * var(--encarte));
+            border-top: var(--hair) solid rgba(255, 255, 255, 0.22);
+        }
+        .encarte[hidden] { display: none; }
+        /* todas ocupam a mesma célula: a altura não muda e o título não "pula" */
+        .encarte__nota {
+            grid-area: 1 / 1;
+            display: flex;
+            flex-direction: column;
+            gap: calc(8 * var(--encarte));
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 500ms ease, visibility 500ms;
+        }
+        .encarte__nota.is-ativa { opacity: 1; visibility: visible; }
+        .encarte__nota p { margin: 0; }
+        .encarte__topo {
+            display: flex;
+            justify-content: space-between;
+            gap: calc(8 * var(--encarte));
+            font-family: Consolas, monospace;
+            font-size: calc(10.5 * var(--encarte));
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+        .encarte__categoria { font-weight: 700; color: var(--clip-accent); }
+        .encarte__contador { opacity: 0.65; white-space: nowrap; }
+        .encarte__texto {
+            font-family: var(--font-editorial);
+            font-style: italic;
+            font-size: calc(15.5 * var(--encarte));
+            line-height: 1.48;
+            color: rgba(255, 252, 248, 0.94);
+            text-shadow: 0 3px 18px rgba(0, 0, 0, 0.72);
+        }
+        .encarte__creditos {
+            font-family: Consolas, monospace;
+            font-size: calc(10 * var(--encarte));
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            white-space: pre-wrap;
+            opacity: 0.74;
+        }
+        .encarte__pontos { display: flex; gap: calc(6 * var(--encarte)); margin-top: calc(3 * var(--encarte)); }
+        .encarte__pontos span {
+            width: calc(15 * var(--encarte));
+            height: calc(3 * var(--encarte));
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.24);
+        }
+        .encarte__pontos span.is-ativo { width: calc(30 * var(--encarte)); background: var(--clip-accent); }
 
         /* =========================================================
            5. MARCA D'ÁGUA NEWJEANS + COELHO (CANTO INFERIOR ESQ.)
